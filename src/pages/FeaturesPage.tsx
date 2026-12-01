@@ -1,6 +1,5 @@
 import React from "react";
 import { PageView, Theme } from "../types";
-import { WaitlistForm } from "../components/WaitlistForm";
 import {
   Terminal,
   Layers,
@@ -14,13 +13,13 @@ import {
 
 interface FeaturesPageProps {
   setCurrentPage: (page: PageView) => void;
-  onOpenWaitlist: () => void;
+  signUpCta: React.ReactNode;
   theme?: Theme;
 }
 
 export const FeaturesPage: React.FC<FeaturesPageProps> = ({
   setCurrentPage,
-  onOpenWaitlist,
+  signUpCta,
   theme = "light",
 }) => {
   const isLight = theme === "light";
@@ -197,9 +196,7 @@ export const FeaturesPage: React.FC<FeaturesPageProps> = ({
         <h3 className="text-2xl font-serif font-bold text-[#8C5E3C]">
           Every decision deserves to be remembered.
         </h3>
-        <div className="max-w-md mx-auto text-left">
-          <WaitlistForm source="features_page_cta" theme={theme} />
-        </div>
+        {signUpCta}
       </div>
     </div>
   );
