@@ -7,6 +7,7 @@ import {
   AnalyticsSummary,
   EmailDeliveryLog,
   EmailTemplateConfig,
+  NewsletterList,
   WaitlistApiResponse,
   WaitlistSubmission,
 } from "../types";
@@ -54,6 +55,15 @@ function rotateAccessToken(): Promise<boolean> {
   return rotation;
 }
 
+export class ApiError extends Error {
+  status: number;
+
+  constructor(message: string, status: number) {
+    super(message);
+    this.status = status;
+  }
+}
+
 async function apiRequest<T>(
   path: string,
   options: { method?: HttpMethod; body?: unknown; headers?: HeadersInit } = {},
@@ -94,7 +104,13 @@ async function apiRequest<T>(
 
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    throw new Error(data.message || data.detail || "Request failed.");
+    throw new ApiError(
+      data.message ||
+        data.detail ||
+        data.email?.[0] ||
+        "Request failed.",
+      response.status,
+    );
   }
 
   return data as T;
@@ -145,7 +161,7 @@ function normalizeAnalytics(payload: any): {
   const summary = payload.summary || {};
   const totalSignups = summary.total_signups ?? summary.total_subscribers ?? 0;
   const developers = summary.developers ?? 0;
-  const totalVisitors = summary.total_visitors ?? Math.max(totalSignups, 1);
+  const totalVisitors = summary.total_visitors ?? 0;
   const recentEvents = payload.recent_events || payload.events || [];
 
   return {
@@ -155,7 +171,11 @@ function normalizeAnalytics(payload: any): {
       conversion_rate: summary.conversion_rate ?? 0,
       developer_ratio:
         totalSignups > 0 ? Math.round((developers / totalSignups) * 100) : 0,
-      emails_sent: summary.emails_sent ?? summary.email_logs ?? 0,
+      emails_sent: summary.emails_sent ?? 0,
+      email_delivery_rate: summary.email_delivery_rate ?? 0,
+      page_views: summary.page_views ?? 0,
+      account_signups: summary.account_signups ?? 0,
+      tracked_signups: summary.tracked_signups ?? 0,
       email_open_rate: summary.email_open_rate ?? 0,
       top_role:
         summary.top_role || payload.subscribers_by_role?.[0]?.role || "Unknown",
@@ -197,6 +217,28 @@ export async function joinWaitlist(payload: {
   };
 }
 
+/** Random per-browser id so visits can be counted once; holds no user data. */
+let visitorId = "";
+function getVisitorId(): string {
+  if (visitorId) return visitorId;
+  try {
+    visitorId = window.localStorage.getItem("wfi_visitor_id") || "";
+  } catch {
+    /* storage unavailable: fall through to an id for this page load */
+  }
+  if (!visitorId) {
+    visitorId = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) =>
+      b.toString(16).padStart(2, "0"),
+    ).join("");
+    try {
+      window.localStorage.setItem("wfi_visitor_id", visitorId);
+    } catch {
+      /* storage unavailable */
+    }
+  }
+  return visitorId;
+}
+
 export async function trackAnalyticsEvent(
   eventName: AnalyticsEvent["event_name"],
   page: string,
@@ -206,27 +248,51 @@ export async function trackAnalyticsEvent(
     method: "POST",
     body: {
       event: eventName,
-      visitor_id: window.localStorage.getItem("wfi_visitor_id") || "",
+      visitor_id: getVisitorId(),
       metadata: { page, ...metadata },
     },
   });
 }
 
 export async function fetchDashboardData() {
-  const [subscribers, emailLogs, template, analytics] = await Promise.all([
-    apiRequest<any>("/api/v1/waitlist"),
-    apiRequest<any>("/api/v1/email-pipeline/logs"),
-    apiRequest<any>("/api/v1/email-template"),
-    apiRequest<any>("/api/v1/analytics"),
-  ]);
+  // Each panel loads independently so one failing endpoint can't blank the rest.
+  const sections = [
+    ["Subscribers", "/api/v1/waitlist"],
+    ["Email logs", "/api/v1/email-pipeline/logs"],
+    ["Email template", "/api/v1/email-template"],
+    ["Metrics", "/api/v1/analytics"],
+  ];
+  const results = await Promise.allSettled(
+    sections.map(([, path]) => apiRequest<any>(path)),
+  );
+  const [subscribers, emailLogs, template, analytics] = results.map((r) =>
+    r.status === "fulfilled" ? r.value : null,
+  );
+  const errors = results.flatMap((r, i) =>
+    r.status === "rejected"
+      ? [`${sections[i][0]}: ${r.reason?.message || "Request failed."}`]
+      : [],
+  );
+  const accessDenied = results.every(
+    (r) =>
+      r.status === "rejected" &&
+      r.reason instanceof ApiError &&
+      [401, 403].includes(r.reason.status),
+  );
 
   return {
-    subscribers: (subscribers.data || subscribers.subscribers || []).map(
-      normalizeSubscriber,
-    ),
-    emailLogs: (emailLogs.data || emailLogs.logs || []).map(normalizeEmailLog),
-    emailTemplate: normalizeTemplate(template.data || template.template || {}),
-    ...normalizeAnalytics(analytics),
+    errors,
+    accessDenied,
+    subscribers: subscribers
+      ? ((subscribers.data || []).map(
+          normalizeSubscriber,
+        ) as WaitlistSubmission[])
+      : null,
+    emailLogs: emailLogs
+      ? ((emailLogs.data || []).map(normalizeEmailLog) as EmailDeliveryLog[])
+      : null,
+    emailTemplate: template ? normalizeTemplate(template.data || {}) : null,
+    analytics: analytics ? normalizeAnalytics(analytics) : null,
   };
 }
 
@@ -275,6 +341,50 @@ export async function exportWaitlistCsv() {
     throw new Error("Unable to export waitlist.");
   }
 
+  return response.blob();
+}
+
+export async function subscribeNewsletter(email: string, source: string) {
+  return apiRequest<{ message: string }>("/api/v1/newsletter/subscribe", {
+    method: "POST",
+    body: { email, source },
+  });
+}
+
+/** Act on the token from an emailed newsletter link. */
+export async function submitNewsletterLink(
+  action: "confirm" | "unsubscribe",
+  token: string,
+) {
+  return apiRequest<{ message: string }>(
+    `/api/v1/newsletter/${action}/${encodeURIComponent(token)}`,
+    { method: "POST" },
+  );
+}
+
+export async function fetchNewsletterSubscribers() {
+  return apiRequest<NewsletterList>("/api/v1/newsletter/subscribers");
+}
+
+export async function unsubscribeNewsletterSubscriber(id: string) {
+  return apiRequest(`/api/v1/newsletter/subscribers/${id}/unsubscribe`, {
+    method: "POST",
+  });
+}
+
+export async function exportNewsletterCsv() {
+  const send = () =>
+    fetch(buildApiUrl("/api/v1/newsletter/subscribers/export"), {
+      method: "POST",
+      credentials: "include",
+    });
+  let response = await send();
+  if (response.status === 401 && (await rotateAccessToken())) {
+    response = await send();
+  }
+  if (!response.ok) {
+    throw new Error("Unable to export newsletter subscribers.");
+  }
   return response.blob();
 }
 
