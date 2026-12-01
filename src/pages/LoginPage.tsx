@@ -17,6 +17,7 @@ interface LoginPageProps {
   currentUser?: AuthUser | null;
   onAuthenticated: (user: AuthUser) => void;
   adminRequired?: boolean;
+  initialMode?: AuthMode;
 }
 
 type AuthMode = "login" | "register" | "reset";
@@ -27,8 +28,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({
   currentUser,
   onAuthenticated,
   adminRequired = false,
+  initialMode = "login",
 }) => {
-  const [mode, setMode] = useState<AuthMode>("login");
+  const [mode, setMode] = useState<AuthMode>(initialMode);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
