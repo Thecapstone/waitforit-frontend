@@ -1,15 +1,14 @@
 import React, { useState } from 'react';
 import { PageView, Theme } from '../types';
-import { WaitlistForm } from '../components/WaitlistForm';
 import { Terminal, Check, Copy } from 'lucide-react';
 
 interface IntegrationGuidePageProps {
   setCurrentPage: (page: PageView) => void;
-  onOpenWaitlist: () => void;
+  signUpCta: React.ReactNode;
   theme?: Theme;
 }
 
-export const IntegrationGuidePage: React.FC<IntegrationGuidePageProps> = ({ setCurrentPage, onOpenWaitlist, theme = 'light' }) => {
+export const IntegrationGuidePage: React.FC<IntegrationGuidePageProps> = ({ setCurrentPage, signUpCta, theme = 'light' }) => {
   const [copied, setCopied] = useState(false);
   const installCmd = 'pip install waitforit-tech';
   const isLight = theme === 'light';
@@ -132,10 +131,8 @@ export const IntegrationGuidePage: React.FC<IntegrationGuidePageProps> = ({ setC
         isLight ? 'bg-[#F2ECE1] border-[#DCD5C9]' : 'bg-[#111315] border-[#2C3325]'
       }`}>
         <h3 className="text-2xl font-serif font-bold text-[#8C5E3C]">Be among the first developers to integrate WaitForIt.</h3>
-        <p className="text-xs text-[#786E65]">Join the waitlist below to get early access keys.</p>
-        <div className="max-w-md mx-auto text-left">
-          <WaitlistForm source="integration_guide_cta" theme={theme} />
-        </div>
+        <p className="text-xs text-[#786E65]">Create an account to start integrating.</p>
+        {signUpCta}
       </div>
     </div>
   );
