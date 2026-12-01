@@ -121,6 +121,21 @@ export interface EmailTemplateConfig {
   senderEmail: string;
 }
 
+export interface NewsletterSubscriber {
+  id: string;
+  email: string;
+  status: "pending" | "subscribed" | "unsubscribed";
+  source: string;
+  created_at: string;
+  subscribed_at: string | null;
+  unsubscribed_at: string | null;
+}
+
+export interface NewsletterList {
+  counts: Record<NewsletterSubscriber["status"], number>;
+  data: NewsletterSubscriber[];
+}
+
 export interface AnalyticsEvent {
   id: string;
   event_name:
@@ -142,6 +157,10 @@ export interface AnalyticsSummary {
   conversion_rate: number;
   developer_ratio: number;
   emails_sent: number;
+  email_delivery_rate: number;
+  page_views: number;
+  account_signups: number;
+  tracked_signups: number;
   email_open_rate: number;
   top_role: string;
   cta_clicks: number;
@@ -165,9 +184,12 @@ export type PageView =
   | "about"
   | "contact"
   | "login"
+  | "register"
   | "integration-guide"
   | "terminal-authorize"
   | "verify-email"
+  | "newsletter-confirm"
+  | "newsletter-unsubscribe"
   | "dashboard"
   | "profile"
   | "capsules"

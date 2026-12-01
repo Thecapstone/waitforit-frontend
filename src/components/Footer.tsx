@@ -1,16 +1,18 @@
 import React, { useState } from 'react';
-import { PageView, Theme } from '../types';
+import { AuthUser, PageView, Theme } from '../types';
+import { subscribeNewsletter } from '../lib/api';
 import { Terminal, Github, Linkedin, Twitter, Mail, Check, ArrowRight } from 'lucide-react';
 
 interface FooterProps {
   setCurrentPage: (page: PageView) => void;
-  onOpenWaitlist: () => void;
   theme?: Theme;
+  currentUser?: AuthUser | null;
 }
 
-export const Footer: React.FC<FooterProps> = ({ setCurrentPage, onOpenWaitlist, theme = 'light' }) => {
+export const Footer: React.FC<FooterProps> = ({ setCurrentPage, theme = 'light', currentUser = null }) => {
   const [newsletterEmail, setNewsletterEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
+  const [subscribedMessage, setSubscribedMessage] = useState('');
+  const [newsletterError, setNewsletterError] = useState('');
   const [loading, setLoading] = useState(false);
 
   const isLight = theme === 'light';
@@ -19,23 +21,14 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage, onOpenWaitlist, 
     e.preventDefault();
     if (!newsletterEmail) return;
     setLoading(true);
+    setNewsletterError('');
 
     try {
-      await fetch('/api/v1/waitlist', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: newsletterEmail.split('@')[0],
-          email: newsletterEmail,
-          is_developer: true,
-          role: 'Backend Engineer',
-          source: 'footer_newsletter'
-        })
-      });
-      setSubscribed(true);
+      const response = await subscribeNewsletter(newsletterEmail, 'footer');
+      setSubscribedMessage(response.message);
       setNewsletterEmail('');
-    } catch (err) {
-      console.error("Newsletter error", err);
+    } catch (err: any) {
+      setNewsletterError(err.message || 'Unable to subscribe right now.');
     } finally {
       setLoading(false);
     }
@@ -83,10 +76,10 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage, onOpenWaitlist, 
               <span className={`block text-xs font-serif font-bold mb-2 ${isLight ? 'text-[#2C2825]' : 'text-[#F5F2EA]'}`}>
                 Stay updated as we build WaitForIt in public.
               </span>
-              {subscribed ? (
+              {subscribedMessage ? (
                 <div className="flex items-center space-x-2 text-xs text-[#6B7A3D] bg-[#6B7A3D]/10 px-3.5 py-2.5 rounded-xl border border-[#6B7A3D]/30 font-serif">
                   <Check className="w-4 h-4" />
-                  <span>You're subscribed! Welcome to the loop.</span>
+                  <span>{subscribedMessage}</span>
                 </div>
               ) : (
                 <form onSubmit={handleNewsletterSubmit} className="flex max-w-sm space-x-2">
@@ -94,6 +87,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage, onOpenWaitlist, 
                     type="email"
                     required
                     placeholder="name@company.com"
+                    aria-label="Email address for the newsletter"
                     value={newsletterEmail}
                     onChange={(e) => setNewsletterEmail(e.target.value)}
                     className={`text-xs rounded-xl px-3.5 py-2.5 focus:outline-none flex-grow border ${
@@ -111,6 +105,9 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage, onOpenWaitlist, 
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </form>
+              )}
+              {newsletterError && (
+                <p role="alert" className="pt-2 text-xs text-red-600">{newsletterError}</p>
               )}
             </div>
           </div>
@@ -176,11 +173,13 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage, onOpenWaitlist, 
                   <span>Status: Operational</span>
                 </span>
               </li>
-              <li>
-                <button onClick={() => { setCurrentPage('dashboard'); window.scrollTo(0,0); }} className="text-[#6B7A3D] hover:underline transition-colors flex items-center space-x-1 font-mono">
-                  <span>Metrics Dashboard</span>
-                </button>
-              </li>
+              {currentUser?.role === 'admin' && (
+                <li>
+                  <button onClick={() => { setCurrentPage('dashboard'); window.scrollTo(0,0); }} className="text-[#6B7A3D] hover:underline transition-colors flex items-center space-x-1 font-mono">
+                    <span>Metrics Dashboard</span>
+                  </button>
+                </li>
+              )}
             </ul>
           </div>
 

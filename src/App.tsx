@@ -3,7 +3,7 @@ import { PageView, BlogPost, Theme, AuthUser } from "./types";
 import { FEATURED_ARTICLES } from "./data/initialData";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
-import { WaitlistModal } from "./components/WaitlistModal";
+import { SignUpButton } from "./components/SignUpButton";
 import { ArticleModal } from "./components/ArticleModal";
 
 import { HomePage } from "./pages/HomePage";
@@ -21,6 +21,7 @@ import { DashboardPage } from "./pages/DashboardPage";
 import { UserDashboardPage } from "./pages/UserDashboardPage";
 import { TerminalAuthorizePage } from "./pages/TerminalAuthorizePage";
 import { VerifyEmailPage } from "./pages/VerifyEmailPage";
+import { NewsletterLinkPage } from "./pages/NewsletterLinkPage";
 import { AccountPages } from "./pages/AccountPages";
 import { BunnyCompanions } from "./components/BunnyCompanions";
 import {
@@ -39,6 +40,10 @@ export default function App() {
       ? "terminal-authorize"
       : window.location.pathname === "/verify-email"
         ? "verify-email"
+        : window.location.pathname === "/newsletter/confirm"
+        ? "newsletter-confirm"
+        : window.location.pathname === "/newsletter/unsubscribe"
+        ? "newsletter-unsubscribe"
         : paymentReturn
         ? "settings"
         : "home";
@@ -46,8 +51,6 @@ export default function App() {
   const [theme, setTheme] = useState<Theme>(() =>
     window.localStorage.getItem("wfi_theme") === "dark" ? "dark" : "light",
   );
-  const [waitlistModalOpen, setWaitlistModalOpen] = useState(false);
-  const [waitlistSource, setWaitlistSource] = useState("modal");
   const [activeArticle, setActiveArticle] = useState<BlogPost | null>(null);
   const [currentUser, setCurrentUser] = useState<AuthUser | null>(null);
   const [selectedRecordId, setSelectedRecordId] = useState("");
@@ -100,13 +103,23 @@ export default function App() {
     return () => window.removeEventListener(SESSION_EXPIRED_EVENT, onExpired);
   }, []);
 
-  const handleOpenWaitlist = (source: string = "header") => {
-    setWaitlistSource(source);
-    setWaitlistModalOpen(true);
-
-    // Track CTA click event
+  // Open a page from a primary call-to-action and record the click.
+  const handleCta = (source: string, page: PageView) => {
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: "smooth" });
     trackAnalyticsEvent("cta_click", currentPage, { source }).catch(() => {});
   };
+
+  const signUpCta = (source: string) => (
+    <SignUpButton
+      signedIn={Boolean(currentUser)}
+      onSignUp={() => handleCta(source, "register")}
+      onOpenProfile={() => {
+        setCurrentPage("profile");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }}
+    />
+  );
 
   const handleOpenArticle = (art?: BlogPost) => {
     setActiveArticle(art || FEATURED_ARTICLES[0]);
@@ -131,7 +144,7 @@ export default function App() {
       <Header
         currentPage={currentPage}
         setCurrentPage={setCurrentPage}
-        onOpenWaitlist={() => handleOpenWaitlist("header_btn")}
+        onLiveClick={() => handleCta("header_live", "how-it-works")}
         theme={theme}
         onToggleTheme={handleToggleTheme}
         currentUser={currentUser}
@@ -146,7 +159,8 @@ export default function App() {
         {currentPage === "home" && (
           <HomePage
             setCurrentPage={setCurrentPage}
-            onOpenWaitlist={() => handleOpenWaitlist("home_hero")}
+            signUpCta={signUpCta("home_final_cta")}
+            onSeeHowItWorks={() => handleCta("home_hero", "how-it-works")}
             onOpenArticle={handleOpenArticle}
             theme={theme}
             currentUser={currentUser}
@@ -156,7 +170,7 @@ export default function App() {
         {currentPage === "why-waitforit" && (
           <WhyPage
             setCurrentPage={setCurrentPage}
-            onOpenWaitlist={() => handleOpenWaitlist("why_hero")}
+            signUpCta={signUpCta("why_page")}
             theme={theme}
           />
         )}
@@ -164,7 +178,7 @@ export default function App() {
         {currentPage === "how-it-works" && (
           <HowItWorksPage
             setCurrentPage={setCurrentPage}
-            onOpenWaitlist={() => handleOpenWaitlist("how_hero")}
+            signUpCta={signUpCta("how_it_works_cta")}
             theme={theme}
           />
         )}
@@ -172,7 +186,7 @@ export default function App() {
         {currentPage === "features" && (
           <FeaturesPage
             setCurrentPage={setCurrentPage}
-            onOpenWaitlist={() => handleOpenWaitlist("features_hero")}
+            signUpCta={signUpCta("features_page_cta")}
             theme={theme}
           />
         )}
@@ -180,7 +194,7 @@ export default function App() {
         {currentPage === "developers" && (
           <DevelopersPage
             setCurrentPage={setCurrentPage}
-            onOpenWaitlist={() => handleOpenWaitlist("developers_hero")}
+            signUpCta={signUpCta("developers_page_cta")}
             theme={theme}
           />
         )}
@@ -188,7 +202,7 @@ export default function App() {
         {currentPage === "roadmap" && (
           <RoadmapPage
             setCurrentPage={setCurrentPage}
-            onOpenWaitlist={() => handleOpenWaitlist("roadmap_hero")}
+            signUpCta={signUpCta("roadmap_page_cta")}
             theme={theme}
           />
         )}
@@ -205,7 +219,7 @@ export default function App() {
         {currentPage === "about" && (
           <AboutPage
             setCurrentPage={setCurrentPage}
-            onOpenWaitlist={() => handleOpenWaitlist("about_hero")}
+            signUpCta={signUpCta("about_page_cta")}
             theme={theme}
           />
         )}
@@ -223,10 +237,20 @@ export default function App() {
           />
         )}
 
+        {currentPage === "register" && (
+          <LoginPage
+            setCurrentPage={setCurrentPage}
+            theme={theme}
+            currentUser={currentUser}
+            onAuthenticated={setCurrentUser}
+            initialMode="register"
+          />
+        )}
+
         {currentPage === "integration-guide" && (
           <IntegrationGuidePage
             setCurrentPage={setCurrentPage}
-            onOpenWaitlist={() => handleOpenWaitlist("guide_hero")}
+            signUpCta={signUpCta("integration_guide_cta")}
             theme={theme}
           />
         )}
@@ -242,6 +266,17 @@ export default function App() {
 
         {currentPage === "verify-email" && (
           <VerifyEmailPage setCurrentPage={setCurrentPage} theme={theme} />
+        )}
+
+        {(currentPage === "newsletter-confirm" ||
+          currentPage === "newsletter-unsubscribe") && (
+          <NewsletterLinkPage
+            action={
+              currentPage === "newsletter-confirm" ? "confirm" : "unsubscribe"
+            }
+            setCurrentPage={setCurrentPage}
+            theme={theme}
+          />
         )}
 
         {currentPage === "dashboard" && currentUser?.role === "admin" && (
@@ -312,23 +347,15 @@ export default function App() {
       {/* Footer */}
       <Footer
         setCurrentPage={setCurrentPage}
-        onOpenWaitlist={() => handleOpenWaitlist("footer_link")}
         theme={theme}
-      />
-
-      {/* Global Waitlist Popup Modal */}
-      <WaitlistModal
-        isOpen={waitlistModalOpen}
-        onClose={() => setWaitlistModalOpen(false)}
-        source={waitlistSource}
-        theme={theme}
+        currentUser={currentUser}
       />
 
       {/* Global Article Reading Modal */}
       <ArticleModal
         article={activeArticle}
         onClose={() => setActiveArticle(null)}
-        onJoinWaitlist={() => handleOpenWaitlist("article_modal")}
+        onGetStarted={() => handleCta("article_modal", "how-it-works")}
         theme={theme}
       />
     </div>

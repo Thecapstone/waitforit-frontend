@@ -1,6 +1,5 @@
 import React from "react";
 import { TerminalDemo } from "../components/TerminalDemo";
-import { WaitlistForm } from "../components/WaitlistForm";
 import { AuthUser, BlogPost, PageView, Theme } from "../types";
 import { usePublicArticles } from "../lib/articles";
 import {
@@ -17,7 +16,8 @@ import {
 
 interface HomePageProps {
   setCurrentPage: (page: PageView) => void;
-  onOpenWaitlist: () => void;
+  signUpCta: React.ReactNode;
+  onSeeHowItWorks: () => void;
   onOpenArticle: (art?: BlogPost) => void;
   theme?: Theme;
   currentUser?: AuthUser | null;
@@ -25,7 +25,8 @@ interface HomePageProps {
 
 export const HomePage: React.FC<HomePageProps> = ({
   setCurrentPage,
-  onOpenWaitlist,
+  signUpCta,
+  onSeeHowItWorks,
   onOpenArticle,
   theme = "light",
   currentUser = null,
@@ -90,15 +91,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
               <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <button
-                  onClick={onOpenWaitlist}
-                  className="shadow-glow px-6 py-3.5 rounded-full bg-[#6B7A3D] hover:bg-[#576431] text-[#FAF8F3] text-xs font-serif uppercase tracking-widest font-bold border border-[#576431] flex items-center justify-center space-x-2 transition-all transform hover:-translate-y-0.5"
-                >
-                  <span>Join the Waitlist</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-
-                <button
-                  onClick={() => setCurrentPage("how-it-works")}
+                  onClick={onSeeHowItWorks}
                   className={`px-6 py-3.5 rounded-full text-xs font-serif uppercase tracking-wider font-semibold border transition-colors text-center ${
                     isLight
                       ? "bg-[#F2ECE1] border-[#DCD5C9] text-[#2C2825] hover:bg-[#E8E0D2]"
@@ -628,9 +621,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </p>
           </div>
 
-          <div className="max-w-md mx-auto pt-2 text-left">
-            <WaitlistForm source="home_final_cta" theme={theme} />
-          </div>
+          {signUpCta}
         </div>
       </section>
     </div>

@@ -4,7 +4,6 @@ import {
   LogOut,
   Shield,
   Terminal,
-  ArrowRight,
   Menu,
   X,
   Sun,
@@ -17,7 +16,7 @@ import {
 interface HeaderProps {
   currentPage: PageView;
   setCurrentPage: (page: PageView) => void;
-  onOpenWaitlist: () => void;
+  onLiveClick: () => void;
   theme: Theme;
   onToggleTheme: () => void;
   currentUser?: AuthUser | null;
@@ -28,7 +27,7 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({
   currentPage,
   setCurrentPage,
-  onOpenWaitlist,
+  onLiveClick,
   theme,
   onToggleTheme,
   currentUser,
@@ -136,7 +135,7 @@ export const Header: React.FC<HeaderProps> = ({
           })}
         </nav>
 
-        {/* Right Actions: Auth and Olive Join Waitlist CTA */}
+        {/* Right Actions: Auth and "We're Live" CTA */}
         <div className="hidden md:flex items-center space-x-2.5">
           <button
             onClick={onToggleTheme}
@@ -252,23 +251,11 @@ export const Header: React.FC<HeaderProps> = ({
 
           {/* We're Live: shimmer + twinkling sparkles, routes to How It Works */}
           <button
-            onClick={() => {
-              setCurrentPage("how-it-works");
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
+            onClick={onLiveClick}
             className="live-shimmer shadow-glow px-4 py-2 rounded-full bg-gradient-to-r from-[#8C5E3C] to-[#C49A6C] text-[#FAF8F3] text-xs font-serif uppercase tracking-wider font-semibold border border-[#8C5E3C] flex items-center space-x-2 transition-all duration-200 transform hover:-translate-y-0.5"
           >
             <Sparkles className="sparkle-twinkle w-3.5 h-3.5" />
             <span>We're Live</span>
-          </button>
-
-          {/* Olive Button for Join Waitlist */}
-          <button
-            onClick={onOpenWaitlist}
-            className="shadow-glow px-4 py-2 rounded-full bg-[#6B7A3D] hover:bg-[#576431] text-[#FAF8F3] text-xs font-serif uppercase tracking-wider font-semibold border border-[#576431] flex items-center space-x-2 transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0"
-          >
-            <span>Join Waitlist</span>
-            <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
 
@@ -408,23 +395,13 @@ export const Header: React.FC<HeaderProps> = ({
 
             <button
               onClick={() => {
-                setCurrentPage("how-it-works");
+                onLiveClick();
                 setMobileMenuOpen(false);
               }}
               className="live-shimmer w-full text-center py-2.5 rounded-xl bg-gradient-to-r from-[#8C5E3C] to-[#C49A6C] text-white text-xs font-serif uppercase tracking-wider font-semibold border border-[#8C5E3C] flex items-center justify-center space-x-2"
             >
               <Sparkles className="sparkle-twinkle w-4 h-4" />
               <span>We're Live</span>
-            </button>
-
-            <button
-              onClick={() => {
-                onOpenWaitlist();
-                setMobileMenuOpen(false);
-              }}
-              className="shadow-glow w-full text-center py-2.5 rounded-xl bg-[#6B7A3D] hover:bg-[#576431] text-white text-xs font-serif uppercase tracking-wider font-semibold border border-[#576431]"
-            >
-              Join the Waitlist
             </button>
           </div>
         </div>

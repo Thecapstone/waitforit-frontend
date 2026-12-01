@@ -25,6 +25,7 @@ import {
   Zap, 
   Code2 
 } from 'lucide-react';
+import { NewsletterPanel } from '../components/NewsletterPanel';
 import {
   deleteWaitlistSubscriber,
   exportWaitlistCsv,
@@ -40,7 +41,7 @@ interface DashboardPageProps {
 }
 
 export const DashboardPage: React.FC<DashboardPageProps> = ({ theme = 'light' }) => {
-  const [activeTab, setActiveTab] = useState<'overview' | 'subscribers' | 'pipeline' | 'analytics'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'subscribers' | 'pipeline' | 'analytics' | 'newsletter'>('overview');
   const [subscribers, setSubscribers] = useState<WaitlistSubmission[]>([]);
   const [emailLogs, setEmailLogs] = useState<EmailDeliveryLog[]>([]);
   const [emailTemplate, setEmailTemplate] = useState<EmailTemplateConfig | null>(null);
@@ -48,6 +49,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ theme = 'light' })
   const [events, setEvents] = useState<AnalyticsEvent[]>([]);
   const [loading, setLoading] = useState(true);
   const [accessDenied, setAccessDenied] = useState(false);
+  const [loadErrors, setLoadErrors] = useState<string[]>([]);
 
   const isLight = theme === 'light';
 
@@ -73,19 +75,21 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ theme = 'light' })
 
   const fetchData = async () => {
     setLoading(true);
-    setAccessDenied(false);
     try {
       const data = await fetchDashboardData();
-      setSubscribers(data.subscribers);
-      setEmailLogs(data.emailLogs);
-      setEmailTemplate(data.emailTemplate);
-      setEditSubject(data.emailTemplate.subject);
-      setEditBody(data.emailTemplate.bodyTemplate);
-      setSummary(data.summary);
-      setEvents(data.events);
-    } catch (err) {
-      console.error("Dashboard fetch error:", err);
-      setAccessDenied(true);
+      setAccessDenied(data.accessDenied);
+      setLoadErrors(data.errors);
+      if (data.subscribers) setSubscribers(data.subscribers);
+      if (data.emailLogs) setEmailLogs(data.emailLogs);
+      if (data.emailTemplate) {
+        setEmailTemplate(data.emailTemplate);
+        setEditSubject(data.emailTemplate.subject);
+        setEditBody(data.emailTemplate.bodyTemplate);
+      }
+      if (data.analytics) {
+        setSummary(data.analytics.summary);
+        setEvents(data.analytics.events);
+      }
     } finally {
       setLoading(false);
     }
@@ -187,6 +191,10 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ theme = 'light' })
     return matchesSearch && matchesRole && matchesStatus;
   });
 
+  const ctaPercent = summary && summary.total_visitors > 0
+    ? Math.round((summary.cta_clicks / summary.total_visitors) * 100)
+    : 0;
+
   if (accessDenied) {
     return (
       <div className={`pt-28 pb-20 max-w-3xl mx-auto px-4 transition-colors ${
@@ -272,6 +280,14 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ theme = 'light' })
         </div>
       )}
 
+      {/* Sections that failed to load */}
+      {loadErrors.length > 0 && (
+        <div role="alert" className="shadow-soft p-3.5 rounded-xl bg-red-600/10 border border-red-600/30 text-red-600 text-xs font-serif space-y-1">
+          <p className="font-bold">Some dashboard data could not be loaded. Use Refresh to try again.</p>
+          {loadErrors.map((message) => <p key={message}>{message}</p>)}
+        </div>
+      )}
+
       {/* Navigation Tabs */}
       <div className={`flex items-center space-x-2 border-b pb-2 font-serif text-xs ${
         isLight ? 'border-[#DCD5C9]' : 'border-[#2C3325]'
@@ -323,7 +339,25 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ theme = 'light' })
           <Zap className="w-4 h-4" />
           <span>Event Stream</span>
         </button>
+
+        <button
+          onClick={() => setActiveTab('newsletter')}
+          className={`px-4 py-2 rounded-full uppercase tracking-wider font-bold transition-all flex items-center space-x-2 border ${
+            activeTab === 'newsletter'
+              ? 'bg-[#6B7A3D] text-[#FAF8F3] border-[#576431]'
+              : isLight ? 'bg-white text-[#2C2825] border-[#DCD5C9]' : 'bg-[#1A1D1A] text-[#A0A8B0] border-[#2C3325]'
+          }`}
+        >
+          <Mail className="w-4 h-4" />
+          <span>Newsletter</span>
+        </button>
       </div>
+
+      {activeTab === 'overview' && !summary && (
+        <p className="text-sm font-serif text-[#786E65]">
+          {loading ? 'Loading metrics...' : 'Metrics are unavailable right now.'}
+        </p>
+      )}
 
       {/* TAB 1: OVERVIEW */}
       {activeTab === 'overview' && summary && (
@@ -338,18 +372,18 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ theme = 'light' })
                 <Eye className="w-4 h-4 text-[#8C5E3C]" />
               </div>
               <div className="text-3xl font-serif font-bold text-[#8C5E3C]">{summary.total_visitors}</div>
-              <p className="text-[11px] text-[#6B7A3D] font-serif">Unique Session Landings</p>
+              <p className="text-[11px] text-[#6B7A3D] font-serif">Unique browsers • {summary.page_views} page views</p>
             </div>
 
             <div className={`p-6 rounded-2xl border space-y-2 shadow-soft ${
               isLight ? 'bg-[#F2ECE1]/70 border-[#DCD5C9]' : 'bg-[#1A1D1A]/70 border-[#2C3325]'
             }`}>
               <div className="flex items-center justify-between text-[#786E65]">
-                <span className="text-xs font-serif font-bold uppercase tracking-wider">WAITLIST SIGNUPS</span>
+                <span className="text-xs font-serif font-bold uppercase tracking-wider">ACCOUNT SIGNUPS</span>
                 <Users className="w-4 h-4 text-[#6B7A3D]" />
               </div>
-              <div className="text-3xl font-serif font-bold text-[#8C5E3C]">{summary.total_signups}</div>
-              <p className="text-[11px] text-[#6B7A3D] font-serif">100% Organic Submissions</p>
+              <div className="text-3xl font-serif font-bold text-[#8C5E3C]">{summary.account_signups}</div>
+              <p className="text-[11px] text-[#6B7A3D] font-serif">All-time registered accounts</p>
             </div>
 
             <div className={`p-6 rounded-2xl border space-y-2 shadow-soft ${
@@ -360,7 +394,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ theme = 'light' })
                 <TrendingUp className="w-4 h-4 text-[#8C5E3C]" />
               </div>
               <div className="text-3xl font-serif font-bold text-[#8C5E3C]">{summary.conversion_rate}%</div>
-              <p className="text-[11px] text-[#8C5E3C] font-serif">Visitor → Waitlist Completed</p>
+              <p className="text-[11px] text-[#8C5E3C] font-serif">Visitor → Account created</p>
             </div>
 
             <div className={`p-6 rounded-2xl border space-y-2 shadow-soft ${
@@ -370,7 +404,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ theme = 'light' })
                 <span className="text-xs font-serif font-bold uppercase tracking-wider">WELCOME EMAIL RATE</span>
                 <Mail className="w-4 h-4 text-[#6B7A3D]" />
               </div>
-              <div className="text-3xl font-serif font-bold text-[#8C5E3C]">100%</div>
+              <div className="text-3xl font-serif font-bold text-[#8C5E3C]">{summary.email_delivery_rate}%</div>
               <p className="text-[11px] text-[#6B7A3D] font-serif">{summary.emails_sent} Delivered via Pipeline</p>
             </div>
           </div>
@@ -388,7 +422,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ theme = 'light' })
               <div>
                 <div className="flex justify-between font-serif mb-1 text-[#786E65]">
                   <span>1. Site Visitors</span>
-                  <span className="text-[#8C5E3C] font-bold">{summary.total_visitors} (100%)</span>
+                  <span className="text-[#8C5E3C] font-bold">{summary.total_visitors}</span>
                 </div>
                 <div className={`w-full h-3 rounded-xl overflow-hidden ${isLight ? 'bg-[#DCD5C9]' : 'bg-[#111315]'}`}>
                   <div className="h-full bg-[#8C5E3C] w-full"></div>
@@ -398,30 +432,30 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ theme = 'light' })
               <div>
                 <div className="flex justify-between font-serif mb-1 text-[#786E65]">
                   <span>2. Primary CTA Clicked</span>
-                  <span className="text-[#8C5E3C] font-bold">{summary.cta_clicks} ({Math.round((summary.cta_clicks / summary.total_visitors) * 100)}%)</span>
+                  <span className="text-[#8C5E3C] font-bold">{summary.cta_clicks} ({ctaPercent}%)</span>
                 </div>
                 <div className={`w-full h-3 rounded-xl overflow-hidden ${isLight ? 'bg-[#DCD5C9]' : 'bg-[#111315]'}`}>
-                  <div className="h-full bg-[#A88860]" style={{ width: `${Math.round((summary.cta_clicks / summary.total_visitors) * 100)}%` }}></div>
+                  <div className="h-full bg-[#A88860]" style={{ width: `${Math.min(ctaPercent, 100)}%` }}></div>
                 </div>
               </div>
 
               <div>
                 <div className="flex justify-between font-serif mb-1 text-[#786E65]">
-                  <span>3. Waitlist Form Submitted</span>
-                  <span className="text-[#8C5E3C] font-bold">{summary.total_signups} ({summary.conversion_rate}%)</span>
+                  <span>3. Account Created</span>
+                  <span className="text-[#8C5E3C] font-bold">{summary.tracked_signups} ({summary.conversion_rate}%)</span>
                 </div>
                 <div className={`w-full h-3 rounded-xl overflow-hidden ${isLight ? 'bg-[#DCD5C9]' : 'bg-[#111315]'}`}>
-                  <div className="h-full bg-[#6B7A3D]" style={{ width: `${summary.conversion_rate}%` }}></div>
+                  <div className="h-full bg-[#6B7A3D]" style={{ width: `${Math.min(summary.conversion_rate, 100)}%` }}></div>
                 </div>
               </div>
 
               <div>
                 <div className="flex justify-between font-serif mb-1 text-[#786E65]">
                   <span>4. Welcome Email Delivered</span>
-                  <span className="text-[#8C5E3C] font-bold">{summary.emails_sent} (100% of signups)</span>
+                  <span className="text-[#8C5E3C] font-bold">{summary.emails_sent} all-time ({summary.email_delivery_rate}% of attempts)</span>
                 </div>
                 <div className={`w-full h-3 rounded-xl overflow-hidden ${isLight ? 'bg-[#DCD5C9]' : 'bg-[#111315]'}`}>
-                  <div className="h-full bg-[#576431]" style={{ width: `${summary.conversion_rate}%` }}></div>
+                  <div className="h-full bg-[#576431]" style={{ width: `${Math.min(summary.email_delivery_rate, 100)}%` }}></div>
                 </div>
               </div>
             </div>
@@ -471,7 +505,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ theme = 'light' })
                   }`}>
                     <span className="text-[#786E65]">{m.date}</span>
                     <div className="flex items-center space-x-4">
-                      <span className="text-[#8C5E3C]">{m.visitors} visits</span>
+                      <span className="text-[#8C5E3C]">{m.visitors} views</span>
                       <span className="text-[#8C5E3C]">{m.cta_clicks} clicks</span>
                       <span className="text-[#6B7A3D] font-bold">+{m.signups} signups</span>
                     </div>
@@ -784,6 +818,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ theme = 'light' })
           </div>
         </div>
       )}
+
+      {/* TAB 5: NEWSLETTER */}
+      {activeTab === 'newsletter' && <NewsletterPanel theme={theme} />}
 
       {/* Add Subscriber Modal */}
       {showAddModal && (

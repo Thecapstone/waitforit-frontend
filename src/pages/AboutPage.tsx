@@ -1,15 +1,14 @@
 import React from 'react';
 import { PageView, Theme } from '../types';
-import { WaitlistForm } from '../components/WaitlistForm';
 import { CheckCircle2 } from 'lucide-react';
 
 interface AboutPageProps {
   setCurrentPage: (page: PageView) => void;
-  onOpenWaitlist: () => void;
+  signUpCta: React.ReactNode;
   theme?: Theme;
 }
 
-export const AboutPage: React.FC<AboutPageProps> = ({ setCurrentPage, onOpenWaitlist, theme = 'light' }) => {
+export const AboutPage: React.FC<AboutPageProps> = ({ setCurrentPage, signUpCta, theme = 'light' }) => {
   const isLight = theme === 'light';
 
   return (
@@ -76,9 +75,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ setCurrentPage, onOpenWait
         isLight ? 'bg-[#F2ECE1] border-[#DCD5C9]' : 'bg-[#111315] border-[#2C3325]'
       }`}>
         <h3 className="text-2xl font-serif font-bold text-[#8C5E3C]">Be part of the WaitForIt story.</h3>
-        <div className="max-w-md mx-auto text-left">
-          <WaitlistForm source="about_page_cta" theme={theme} />
-        </div>
+        {signUpCta}
       </div>
     </div>
   );

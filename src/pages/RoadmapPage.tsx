@@ -1,17 +1,16 @@
 import React from "react";
 import { PageView, Theme } from "../types";
-import { WaitlistForm } from "../components/WaitlistForm";
 import { CheckCircle2, Rocket } from "lucide-react";
 
 interface RoadmapPageProps {
   setCurrentPage: (page: PageView) => void;
-  onOpenWaitlist: () => void;
+  signUpCta: React.ReactNode;
   theme?: Theme;
 }
 
 export const RoadmapPage: React.FC<RoadmapPageProps> = ({
   setCurrentPage,
-  onOpenWaitlist,
+  signUpCta,
   theme = "light",
 }) => {
   const isLight = theme === "light";
@@ -199,9 +198,7 @@ export const RoadmapPage: React.FC<RoadmapPageProps> = ({
         <h3 className="text-2xl font-serif font-bold text-[#8C5E3C]">
           Follow our journey as we build in public.
         </h3>
-        <div className="max-w-md mx-auto text-left">
-          <WaitlistForm source="roadmap_page_cta" theme={theme} />
-        </div>
+        {signUpCta}
       </div>
     </div>
   );

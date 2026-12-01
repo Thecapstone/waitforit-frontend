@@ -1,6 +1,5 @@
 import React from "react";
 import { PageView, Theme } from "../types";
-import { WaitlistForm } from "../components/WaitlistForm";
 import {
   Terminal,
   FolderPlus,
@@ -19,7 +18,7 @@ import {
 
 interface HowItWorksProps {
   setCurrentPage: (page: PageView) => void;
-  onOpenWaitlist: () => void;
+  signUpCta: React.ReactNode;
   theme?: Theme;
 }
 
@@ -47,7 +46,7 @@ const TerminalBlock: React.FC<{ lines: Line[]; isLight: boolean }> = ({
   </div>
 );
 
-export const HowItWorksPage: React.FC<HowItWorksProps> = ({ theme = "light" }) => {
+export const HowItWorksPage: React.FC<HowItWorksProps> = ({ signUpCta, theme = "light" }) => {
   const isLight = theme === "light";
   const body = isLight ? "text-[#4A423A]" : "text-[#A0A8B0]";
   const card = `border rounded-3xl p-6 sm:p-8 space-y-4 shadow-soft transition-all ${
@@ -412,9 +411,7 @@ export const HowItWorksPage: React.FC<HowItWorksProps> = ({ theme = "light" }) =
         <p className="text-xs text-[#786E65]">
           Preserve your reasoning without changing the way you build.
         </p>
-        <div className="max-w-md mx-auto text-left">
-          <WaitlistForm source="how_it_works_cta" theme={theme} />
-        </div>
+        {signUpCta}
       </div>
     </div>
   );

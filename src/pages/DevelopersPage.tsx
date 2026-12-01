@@ -1,15 +1,14 @@
 import React, { useState } from 'react';
 import { PageView, Theme } from '../types';
-import { WaitlistForm } from '../components/WaitlistForm';
 import { Server, Terminal, Cpu, GraduationCap, Layers, CheckCircle2 } from 'lucide-react';
 
 interface DevelopersPageProps {
   setCurrentPage: (page: PageView) => void;
-  onOpenWaitlist: () => void;
+  signUpCta: React.ReactNode;
   theme?: Theme;
 }
 
-export const DevelopersPage: React.FC<DevelopersPageProps> = ({ setCurrentPage, onOpenWaitlist, theme = 'light' }) => {
+export const DevelopersPage: React.FC<DevelopersPageProps> = ({ setCurrentPage, signUpCta, theme = 'light' }) => {
   const [activeRole, setActiveRole] = useState<string>('backend');
   const isLight = theme === 'light';
 
@@ -178,10 +177,8 @@ export const DevelopersPage: React.FC<DevelopersPageProps> = ({ setCurrentPage, 
       <div className={`shadow-soft border rounded-3xl p-8 text-center space-y-6 ${
         isLight ? 'bg-[#F2ECE1] border-[#DCD5C9]' : 'bg-[#111315] border-[#2C3325]'
       }`}>
-        <h3 className="text-2xl font-serif font-bold text-[#8C5E3C]">Join the waitlist for your engineering team.</h3>
-        <div className="max-w-md mx-auto text-left">
-          <WaitlistForm source="developers_page_cta" theme={theme} />
-        </div>
+        <h3 className="text-2xl font-serif font-bold text-[#8C5E3C]">Sign up for your engineering team.</h3>
+        {signUpCta}
       </div>
     </div>
   );
