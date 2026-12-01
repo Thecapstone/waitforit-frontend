@@ -6,14 +6,14 @@ import { ArticleBody } from "./ArticleBody";
 interface ArticleModalProps {
   article: BlogPost | null;
   onClose: () => void;
-  onJoinWaitlist: () => void;
+  onGetStarted: () => void;
   theme?: Theme;
 }
 
 export const ArticleModal: React.FC<ArticleModalProps> = ({
   article,
   onClose,
-  onJoinWaitlist,
+  onGetStarted,
   theme = "light",
 }) => {
   if (!article) return null;
@@ -130,7 +130,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
               <button
                 onClick={() => {
                   onClose();
-                  onJoinWaitlist();
+                  onGetStarted();
                 }}
                 className="shadow-glow mt-2 px-5 py-2.5 rounded-full bg-[#6B7A3D] hover:bg-[#576431] text-[#FAF8F3] text-xs font-serif uppercase tracking-widest font-bold border border-[#576431] transition-colors"
               >
