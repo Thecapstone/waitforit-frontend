@@ -83,7 +83,7 @@ export const HowItWorksPage: React.FC<HowItWorksProps> = ({ signUpCta, theme = "
       terminal: [
         { cmd: "pip install waitforit-tech" },
         { cmd: "wfi version" },
-        { out: "WaitForIt CLI v0.1.3" },
+        { out: "WaitForIt CLI v0.1.5" },
         { cmd: "wfi --help" },
         { note: "lists every command; wfi <command> --help shows its options" },
         { cmd: "wfi init" },
@@ -92,6 +92,10 @@ export const HowItWorksPage: React.FC<HowItWorksProps> = ({ signUpCta, theme = "
         { out: "Code: ABC-123" },
         { out: "Signed in as you@example.com" },
         { cmd: "wfi whoami" },
+        { note: "update to the latest version" },
+        { cmd: "pip install -U waitforit-tech" },
+        { note: "or, if you installed with pipx" },
+        { cmd: "pipx upgrade waitforit-tech" },
       ],
     },
     {
