@@ -1,10 +1,9 @@
 import React, { useState } from "react";
 import { PageView, Theme } from "../types";
-import { FAQ_ITEMS } from "../data/initialData";
+import { FaqList } from "../components/FaqList";
 import {
   Mail,
   Send,
-  ChevronDown,
   Check,
   MessageSquare,
   Github,
@@ -24,7 +23,6 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [sent, setSent] = useState(false);
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const isLight = theme === "light";
 
@@ -258,43 +256,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
           </h2>
         </div>
 
-        <div className="space-y-3">
-          {FAQ_ITEMS.map((faq, idx) => {
-            const isOpen = openFaq === idx;
-            return (
-              <div
-                key={idx}
-                className={`border rounded-xl overflow-hidden transition-all ${
-                  isLight
-                    ? "bg-white border-[#DCD5C9]"
-                    : "bg-[#1A1D1A] border-[#2C3325]"
-                }`}
-              >
-                <button
-                  onClick={() => setOpenFaq(isOpen ? null : idx)}
-                  className="w-full text-left p-5 flex items-center justify-between text-sm font-serif font-bold text-[#8C5E3C] hover:text-[#6B7A3D]"
-                >
-                  <span>{faq.q}</span>
-                  <ChevronDown
-                    className={`w-4 h-4 transition-transform ${isOpen ? "rotate-180 text-[#6B7A3D]" : "text-[#786E65]"}`}
-                  />
-                </button>
-
-                {isOpen && (
-                  <div
-                    className={`px-5 pb-5 text-xs leading-relaxed border-t pt-3 ${
-                      isLight
-                        ? "border-[#DCD5C9] text-[#4A423A]"
-                        : "border-white/5 text-[#A0A8B0]"
-                    }`}
-                  >
-                    {faq.a}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
+        <FaqList theme={theme} />
       </div>
     </div>
   );
