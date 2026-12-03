@@ -213,29 +213,43 @@ WaitForIt bridges the gap by building an engineering timeline directly from your
   },
 ];
 
+// Each answer is written to make sense on its own: search engines and AI
+// assistants quote single answers out of context.
 export const FAQ_ITEMS = [
   {
     q: "What is WaitForIt?",
-    a: "WaitForIt is a developer visibility platform that captures engineering decisions directly from your terminal workflow and transforms them into searchable technical articles and a living engineering journal.",
+    a: "WaitForIt is a tool for logging engineering decisions, trade-offs and reasoning from your terminal, the web, or by voice. Each entry is saved to a searchable engineering journal, and related entries can be turned into a full technical article.",
+  },
+  {
+    q: "Who is WaitForIt for?",
+    a: "WaitForIt is for software engineers who want a record of why their code is the way it is: backend, platform and DevOps engineers, AI engineers, engineering teams, and technical project managers.",
+  },
+  {
+    q: "How do I start logging engineering decisions with WaitForIt?",
+    a: "Install the WaitForIt CLI with `pip install waitforit-tech`, sign in with `wfi login`, then record a decision with `wfi log -t \"Title\" -m \"What you decided and why\"`. Use `wfi log -a` to log by voice and `wfi search <keyword>` to find past decisions.",
+  },
+  {
+    q: "How is WaitForIt different from architecture decision records (ADRs)?",
+    a: "An architecture decision record (ADR) is a document written after a decision is made. WaitForIt captures the reasoning while you work, from the terminal or by voice, keeps it as a timeline you can search, and can turn a group of entries into a written article. It works alongside ADRs and can supply the raw notes for one.",
   },
   {
     q: "Does WaitForIt replace Git?",
-    a: "No. Git tracks source code. WaitForIt documents engineering reasoning. They complement one another seamlessly.",
+    a: "No. Git records what changed in your code. WaitForIt records why it changed: the decisions, rejected alternatives and trade-offs behind a change. The two complement each other.",
   },
   {
-    q: "Will this interrupt my workflow?",
-    a: "No. Logging happens directly from your terminal (`$ wfi log`) and is designed to feel as natural as writing a Git commit. No IDE switching or manual wiki editing required.",
+    q: "Will WaitForIt interrupt my workflow?",
+    a: "No. Logging a decision with WaitForIt is one terminal command, `wfi log`, and is meant to feel like writing a Git commit message. There is no wiki to open and no editor to switch to.",
   },
   {
-    q: "Why not just use Markdown?",
-    a: "Markdown requires you to remember to write documentation after the work is done. WaitForIt captures engineering context while you're actively solving problems, then automatically groups related logs into full technical articles.",
+    q: "Why not just keep engineering notes in Markdown?",
+    a: "Markdown notes depend on remembering to write them after the work is done. WaitForIt captures context while you are still solving the problem, stores it with timestamps, and groups related entries into complete technical articles.",
   },
   {
-    q: "How does AI fit in?",
-    a: "AI is used after enough engineering context has been collected. Rather than writing one article for every log, WaitForIt intelligently groups related entries into one complete engineering story using your personal voice.",
+    q: "How does WaitForIt use AI?",
+    a: "WaitForIt uses AI only after it has collected enough engineering logs. It groups related entries into one technical article written in the author's own voice, instead of producing one article per log, and it does not invent outcomes the logs do not contain.",
   },
   {
-    q: "Can teams use WaitForIt?",
-    a: "Team Capsules and collaborative engineering journals are planned as part of Phase 4 on our public roadmap.",
+    q: "Can engineering teams use WaitForIt?",
+    a: "Individual engineers can use WaitForIt today. Team capsules and shared engineering journals are planned for Phase 4 of the public WaitForIt roadmap.",
   },
 ];
