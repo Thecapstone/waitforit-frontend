@@ -1,0 +1,15 @@
+# All crawlers, including AI crawlers (GPTBot, ClaudeBot, PerplexityBot,
+# Google-Extended), may read the public site.
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /capsules
+Disallow: /logs
+Disallow: /articles
+Disallow: /settings
+Disallow: /terminal/
+Disallow: /verify-email
+Disallow: /newsletter/
+
+Sitemap: https://www.waitforit.tech/sitemap.xml
