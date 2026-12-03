@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { PageView, BlogPost, Theme, AuthUser } from "./types";
 import { FEATURED_ARTICLES } from "./data/initialData";
 import { Header } from "./components/Header";
@@ -23,6 +23,9 @@ import { TerminalAuthorizePage } from "./pages/TerminalAuthorizePage";
 import { VerifyEmailPage } from "./pages/VerifyEmailPage";
 import { NewsletterLinkPage } from "./pages/NewsletterLinkPage";
 import { AccountPages } from "./pages/AccountPages";
+import { NotFoundPage } from "./pages/NotFoundPage";
+import { GuidePage } from "./pages/GuidePage";
+import { GUIDES } from "./data/guides";
 import { BunnyCompanions } from "./components/BunnyCompanions";
 import {
   SESSION_EXPIRED_EVENT,
@@ -30,34 +33,44 @@ import {
   logoutUser,
   trackAnalyticsEvent,
 } from "./lib/api";
+import {
+  PUBLIC_PAGES,
+  SITE_URL,
+  normalizePath,
+  pageForPath,
+  pathForPage,
+} from "./lib/routes";
 
-export default function App() {
-  const paymentReturn = new URLSearchParams(window.location.search).has(
-    "payment",
+const DEFAULT_TITLE = PUBLIC_PAGES.home!.title;
+
+interface AppProps {
+  /** The address to render; set when prerendering, read from the browser otherwise. */
+  url?: string;
+}
+
+export default function App({ url }: AppProps = {}) {
+  const isBrowser = typeof window !== "undefined";
+  const location = new URL(
+    url ?? (isBrowser ? window.location.href : "/"),
+    SITE_URL,
   );
-  const initialPage =
-    window.location.pathname === "/terminal/authorize"
-      ? "terminal-authorize"
-      : window.location.pathname === "/verify-email"
-        ? "verify-email"
-        : window.location.pathname === "/newsletter/confirm"
-        ? "newsletter-confirm"
-        : window.location.pathname === "/newsletter/unsubscribe"
-        ? "newsletter-unsubscribe"
-        : paymentReturn
-        ? "settings"
-        : "home";
+  const paymentReturn = location.searchParams.has("payment");
+  const initialPage: PageView = paymentReturn
+    ? "settings"
+    : (pageForPath(location.pathname) ?? "not-found");
   const [currentPage, setCurrentPage] = useState<PageView>(initialPage);
   const [theme, setTheme] = useState<Theme>(() =>
-    window.localStorage.getItem("wfi_theme") === "dark" ? "dark" : "light",
+    isBrowser && window.localStorage.getItem("wfi_theme") === "dark"
+      ? "dark"
+      : "light",
   );
   const [activeArticle, setActiveArticle] = useState<BlogPost | null>(null);
   const [currentUser, setCurrentUser] = useState<AuthUser | null>(null);
   const [selectedRecordId, setSelectedRecordId] = useState("");
   const [authLoading, setAuthLoading] = useState(true);
   const pendingTerminalCode =
-    new URLSearchParams(window.location.search).get("code") ||
-    window.sessionStorage.getItem("wfi_pending_terminal_code") ||
+    location.searchParams.get("code") ||
+    (isBrowser && window.sessionStorage.getItem("wfi_pending_terminal_code")) ||
     "";
 
   const isLight = theme === "light";
@@ -75,6 +88,32 @@ export default function App() {
     setTheme((prev) => (prev === "light" ? "dark" : "light"));
   };
 
+  // Keep the address bar and tab title in step with the page. The first
+  // update keeps the query string, which some pages read once they mount.
+  const firstUrlSync = useRef(true);
+  useEffect(() => {
+    document.title =
+      PUBLIC_PAGES[currentPage]?.title ??
+      (currentPage === "not-found" ? "Page not found - WaitForIt" : DEFAULT_TITLE);
+    const path = pathForPage(currentPage);
+    if (path && normalizePath(window.location.pathname) !== path) {
+      if (firstUrlSync.current) {
+        window.history.replaceState(null, "", path + window.location.search);
+      } else {
+        window.history.pushState(null, "", path);
+      }
+    }
+    firstUrlSync.current = false;
+  }, [currentPage]);
+
+  // Back and forward buttons.
+  useEffect(() => {
+    const onPopState = () =>
+      setCurrentPage(pageForPath(window.location.pathname) ?? "not-found");
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
   // Track page view event
   useEffect(() => {
     trackAnalyticsEvent("page_view", currentPage).catch(() => {});
@@ -87,7 +126,7 @@ export default function App() {
         if (
           user &&
           initialPage === "home" &&
-          window.location.pathname === "/"
+          normalizePath(window.location.pathname) === "/"
         ) {
           setCurrentPage("profile");
         }
@@ -342,6 +381,19 @@ export default function App() {
               onAuthenticated={setCurrentUser}
             />
           )}
+        {GUIDES.filter((g) => currentPage === `guide:${g.slug}`).map((g) => (
+          <GuidePage
+            key={g.slug}
+            guide={g}
+            setCurrentPage={setCurrentPage}
+            signUpCta={signUpCta(`guide_${g.slug}`)}
+            theme={theme}
+          />
+        ))}
+
+        {currentPage === "not-found" && (
+          <NotFoundPage setCurrentPage={setCurrentPage} theme={theme} />
+        )}
       </main>
 
       {/* Footer */}
