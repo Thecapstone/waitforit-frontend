@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { PageLink } from './PageLink';
+import { GUIDES } from '../data/guides';
 import { AuthUser, PageView, Theme } from '../types';
 import { subscribeNewsletter } from '../lib/api';
 import { Terminal, Github, Linkedin, Twitter, Mail, Check, ArrowRight } from 'lucide-react';
@@ -119,29 +121,29 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage, theme = 'light',
             </h4>
             <ul className="space-y-2 text-xs font-serif">
               <li>
-                <button onClick={() => { setCurrentPage('home'); window.scrollTo(0,0); }} className="hover:text-[#8C5E3C] transition-colors">
+                <PageLink page="home" setCurrentPage={setCurrentPage} className="hover:text-[#8C5E3C] transition-colors">
                   Home
-                </button>
+                </PageLink>
               </li>
               <li>
-                <button onClick={() => { setCurrentPage('features'); window.scrollTo(0,0); }} className="hover:text-[#8C5E3C] transition-colors">
+                <PageLink page="features" setCurrentPage={setCurrentPage} className="hover:text-[#8C5E3C] transition-colors">
                   Features
-                </button>
+                </PageLink>
               </li>
               <li>
-                <button onClick={() => { setCurrentPage('how-it-works'); window.scrollTo(0,0); }} className="hover:text-[#8C5E3C] transition-colors">
+                <PageLink page="how-it-works" setCurrentPage={setCurrentPage} className="hover:text-[#8C5E3C] transition-colors">
                   How It Works
-                </button>
+                </PageLink>
               </li>
               <li>
-                <button onClick={() => { setCurrentPage('roadmap'); window.scrollTo(0,0); }} className="hover:text-[#8C5E3C] transition-colors">
+                <PageLink page="roadmap" setCurrentPage={setCurrentPage} className="hover:text-[#8C5E3C] transition-colors">
                   Roadmap
-                </button>
+                </PageLink>
               </li>
               <li>
-                <button onClick={() => { setCurrentPage('developers'); window.scrollTo(0,0); }} className="hover:text-[#8C5E3C] transition-colors">
+                <PageLink page="developers" setCurrentPage={setCurrentPage} className="hover:text-[#8C5E3C] transition-colors">
                   Developers
-                </button>
+                </PageLink>
               </li>
             </ul>
           </div>
@@ -153,20 +155,27 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage, theme = 'light',
             </h4>
             <ul className="space-y-2 text-xs font-serif">
               <li>
-                <button onClick={() => { setCurrentPage('blog'); window.scrollTo(0,0); }} className="hover:text-[#8C5E3C] transition-colors">
+                <PageLink page="blog" setCurrentPage={setCurrentPage} className="hover:text-[#8C5E3C] transition-colors">
                   Blog
-                </button>
+                </PageLink>
               </li>
               <li>
-                <button onClick={() => { setCurrentPage('contact'); window.scrollTo(0,0); }} className="hover:text-[#8C5E3C] transition-colors">
+                <PageLink page="contact" setCurrentPage={setCurrentPage} className="hover:text-[#8C5E3C] transition-colors">
                   FAQ
-                </button>
+                </PageLink>
               </li>
               <li>
-                <button onClick={() => { setCurrentPage('integration-guide'); window.scrollTo(0,0); }} className="hover:text-[#8C5E3C] transition-colors">
+                <PageLink page="integration-guide" setCurrentPage={setCurrentPage} className="hover:text-[#8C5E3C] transition-colors">
                   Integration Guide
-                </button>
+                </PageLink>
               </li>
+              {GUIDES.map((g) => (
+                <li key={g.slug}>
+                  <PageLink page={`guide:${g.slug}`} setCurrentPage={setCurrentPage} className="hover:text-[#8C5E3C] transition-colors">
+                    {g.label}
+                  </PageLink>
+                </li>
+              ))}
               <li>
                 <span className="text-xs text-[#6B7A3D] flex items-center space-x-1.5">
                   <span className="w-2 h-2 rounded-full bg-[#6B7A3D] animate-ping"></span>
@@ -175,9 +184,9 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage, theme = 'light',
               </li>
               {currentUser?.role === 'admin' && (
                 <li>
-                  <button onClick={() => { setCurrentPage('dashboard'); window.scrollTo(0,0); }} className="text-[#6B7A3D] hover:underline transition-colors flex items-center space-x-1 font-mono">
+                  <PageLink page="dashboard" setCurrentPage={setCurrentPage} className="text-[#6B7A3D] hover:underline transition-colors flex items-center space-x-1 font-mono">
                     <span>Metrics Dashboard</span>
-                  </button>
+                  </PageLink>
                 </li>
               )}
             </ul>
@@ -190,19 +199,19 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage, theme = 'light',
             </h4>
             <ul className="space-y-2 text-xs font-serif">
               <li>
-                <button onClick={() => { setCurrentPage('about'); window.scrollTo(0,0); }} className="hover:text-[#8C5E3C] transition-colors">
+                <PageLink page="about" setCurrentPage={setCurrentPage} className="hover:text-[#8C5E3C] transition-colors">
                   About Us
-                </button>
+                </PageLink>
               </li>
               <li>
-                <button onClick={() => { setCurrentPage('why-waitforit'); window.scrollTo(0,0); }} className="hover:text-[#8C5E3C] transition-colors">
+                <PageLink page="why-waitforit" setCurrentPage={setCurrentPage} className="hover:text-[#8C5E3C] transition-colors">
                   Why WaitForIt
-                </button>
+                </PageLink>
               </li>
               <li>
-                <button onClick={() => { setCurrentPage('contact'); window.scrollTo(0,0); }} className="hover:text-[#8C5E3C] transition-colors">
+                <PageLink page="contact" setCurrentPage={setCurrentPage} className="hover:text-[#8C5E3C] transition-colors">
                   Contact
-                </button>
+                </PageLink>
               </li>
               <li>
                 <a href="#privacy" onClick={(e) => { e.preventDefault(); alert("WaitForIt respects developer privacy. Your terminal logs stay strictly confidential."); }} className="hover:text-[#8C5E3C] transition-colors">
