@@ -1,0 +1,31 @@
+# WaitForIt
+
+> WaitForIt is a tool for logging engineering decisions, trade-offs and reasoning from your terminal, the web, or by voice. Entries are kept in a searchable engineering journal, and related entries can be turned into technical articles written in the author's voice.
+
+WaitForIt is for software engineers who want a record of why their code is the way it is: backend, platform and DevOps engineers, AI engineers, engineering teams and technical project managers. It works as a lightweight engineering decision log, a dev journal CLI, and a source of notes for architecture decision records (ADRs). It complements Git: Git records what changed, WaitForIt records why.
+
+How it works:
+
+- Install the CLI: `pip install waitforit-tech` (or `pipx install waitforit-tech`). The command is `wfi`.
+- Sign in: `wfi login`
+- Log a decision: `wfi log -t "Title" -m "What you decided and why"`
+- Log by voice: `wfi log -a`
+- Search past decisions: `wfi search <keyword>`
+- Related logs are grouped into capsules, which can be turned into full technical articles.
+
+## Key pages
+
+- [Home](https://www.waitforit.tech/): what WaitForIt is, with an FAQ
+- [How it works](https://www.waitforit.tech/how-it-works): the logging workflow, step by step
+- [CLI documentation](https://www.waitforit.tech/docs/cli): install and first commands
+- [Features](https://www.waitforit.tech/features): terminal, web and voice logging, search, articles
+- [Why WaitForIt](https://www.waitforit.tech/why): the problem of lost engineering reasoning
+- [Developers](https://www.waitforit.tech/developers): use cases by engineering role
+- [Roadmap](https://www.waitforit.tech/roadmap): shipped and planned work, including team features
+- [FAQ and contact](https://www.waitforit.tech/contact)
+
+## Optional
+
+- [Blog](https://www.waitforit.tech/blog): articles written from real engineering logs
+- [About](https://www.waitforit.tech/about)
+- [PyPI package](https://pypi.org/project/waitforit-tech/)
