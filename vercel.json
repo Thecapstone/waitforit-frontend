@@ -1,6 +1,19 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/index", "destination": "/", "statusCode": 301 },
+    { "source": "/why-waitforit", "destination": "/why", "statusCode": 301 },
+    { "source": "/integration-guide", "destination": "/docs/cli", "statusCode": 301 },
+    { "source": "/register", "destination": "/signup", "statusCode": 301 }
+  ],
   "rewrites": [
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    {
+      "source": "/:page(login|signup|dashboard|profile|capsules|logs|articles|settings|billing|verify-email)",
+      "destination": "/app.html"
+    },
+    { "source": "/terminal/authorize", "destination": "/app.html" },
+    { "source": "/newsletter/:action(confirm|unsubscribe)", "destination": "/app.html" }
   ]
 }

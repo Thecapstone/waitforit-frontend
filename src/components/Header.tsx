@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { PageLink } from "./PageLink";
 import { AuthUser, PageView, Theme } from "../types";
 import {
   LogOut,
@@ -113,12 +114,12 @@ export const Header: React.FC<HeaderProps> = ({
           {navItems.map((item) => {
             const isActive = currentPage === item.page;
             return (
-              <button
+              <PageLink
                 key={item.page}
-                onClick={() => {
-                  setCurrentPage(item.page);
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
+                page={item.page}
+                setCurrentPage={setCurrentPage}
+                smooth
+                aria-current={isActive ? "page" : undefined}
                 className={`px-3.5 py-1.5 text-xs font-serif tracking-wide transition-all duration-200 rounded-full ${
                   isActive
                     ? isLight
@@ -130,7 +131,7 @@ export const Header: React.FC<HeaderProps> = ({
                 }`}
               >
                 {item.label}
-              </button>
+              </PageLink>
             );
           })}
         </nav>

@@ -198,7 +198,9 @@ export type PageView =
   | "capsule-detail"
   | "log-detail"
   | "article-detail"
-  | "settings";
+  | "settings"
+  | "not-found"
+  | `guide:${string}`;
 
 export interface BlogPost {
   id: string;

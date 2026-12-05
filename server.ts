@@ -446,9 +446,17 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), "dist");
-    app.use(express.static(distPath));
+    // Mirrors vercel.json: prerendered pages by clean URL, the app shell for
+    // signed-in and link-only pages, and a real 404 for everything else.
+    app.use(express.static(distPath, { extensions: ["html"] }));
+    const appShellPaths =
+      /^\/(login|signup|dashboard|profile|capsules|logs|articles|settings|billing|verify-email|terminal\/authorize|newsletter\/(confirm|unsubscribe))\/?$/;
     app.get("*", (req, res) => {
-      res.sendFile(path.join(distPath, "index.html"));
+      if (appShellPaths.test(req.path)) {
+        res.sendFile(path.join(distPath, "app.html"));
+        return;
+      }
+      res.status(404).sendFile(path.join(distPath, "404.html"));
     });
   }
 

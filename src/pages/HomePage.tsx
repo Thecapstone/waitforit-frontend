@@ -1,5 +1,6 @@
 import React from "react";
 import { TerminalDemo } from "../components/TerminalDemo";
+import { FaqList } from "../components/FaqList";
 import { AuthUser, BlogPost, PageView, Theme } from "../types";
 import { usePublicArticles } from "../lib/articles";
 import {
@@ -83,10 +84,11 @@ export const HomePage: React.FC<HomePageProps> = ({
               </p>
 
               <p className="text-sm font-serif font-semibold border-l-2 border-[#8C5E3C] pl-3 py-1 text-[#8C5E3C]">
-                WaitForIt captures the why behind your work as you build. Type
-                it in your terminal, log it on the website, or just say it out
-                loud, and it becomes a lasting record of how your software was
-                built.
+                WaitForIt is a tool for logging engineering decisions,
+                trade-offs and reasoning from your terminal, the web, or by
+                voice. Each entry becomes part of a searchable engineering
+                journal: a lasting record of why your software was built the way
+                it was.
               </p>
 
               <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -600,6 +602,22 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </section>
       )}
+
+      {/* FAQ */}
+      <section
+        id="faq"
+        className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6"
+      >
+        <div className="text-center space-y-2">
+          <span className="text-xs font-serif font-bold uppercase tracking-widest text-[#8C5E3C]">
+            FAQ
+          </span>
+          <h2 className="text-3xl font-serif font-bold text-[#8C5E3C]">
+            Questions about logging engineering decisions
+          </h2>
+        </div>
+        <FaqList theme={theme} />
+      </section>
 
       {/* SECTION SEVEN: FINAL CTA */}
       <section className="max-w-4xl mx-auto px-4 text-center space-y-6 pt-6">
