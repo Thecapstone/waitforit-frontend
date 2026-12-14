@@ -14,11 +14,11 @@ export function FaqList({ theme }: { theme: Theme | string }) {
       {FAQ_ITEMS.map((faq) => (
         <details
           key={faq.q}
-          className={`group border rounded-xl overflow-hidden ${
+          className={`group border overflow-hidden ${
             isLight ? "bg-white border-[#DCD5C9]" : "bg-[#1A1D1A] border-[#2C3325]"
           }`}
         >
-          <summary className="cursor-pointer list-none p-5 flex items-center justify-between gap-4 text-sm font-serif font-bold text-[#8C5E3C] hover:text-[#6B7A3D] [&::-webkit-details-marker]:hidden">
+          <summary className="cursor-pointer list-none p-5 flex items-center justify-between gap-4 text-sm font-bold text-[#8C5E3C] hover:text-[#6B7A3D] [&::-webkit-details-marker]:hidden">
             <h3>{faq.q}</h3>
             <ChevronDown className="w-4 h-4 shrink-0 transition-transform text-[#786E65] group-open:rotate-180 group-open:text-[#6B7A3D]" />
           </summary>
