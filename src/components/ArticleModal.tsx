@@ -23,7 +23,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-md animate-fadeIn">
       <div
-        className={`relative w-full max-w-4xl max-h-[90vh] rounded-xl border shadow-2xl flex flex-col overflow-hidden ${
+        className={`relative w-full max-w-4xl max-h-[90vh] border shadow-2xl flex flex-col overflow-hidden ${
           isLight
             ? "bg-[#FAF8F3] text-[#2C2825] border-[#DCD5C9]"
             : "bg-[#131513] text-[#F5F2EA] border-[#2C3325]"
@@ -39,10 +39,10 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
           }`}
         >
           <div className="flex items-center space-x-2.5">
-            <div className="w-6 h-6 rounded-xl bg-[#8C5E3C]/20 flex items-center justify-center text-[#8C5E3C]">
+            <div className="w-6 h-6 bg-[#8C5E3C]/20 flex items-center justify-center text-[#8C5E3C]">
               <Terminal className="w-3.5 h-3.5" />
             </div>
-            <span className="text-xs font-serif italic text-[#8C5E3C]">
+            <span className="text-xs text-[#8C5E3C]">
               {article.community
                 ? "Community Journal · Public Capsule"
                 : "WaitForIt Generated Article Preview"}
@@ -51,7 +51,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
 
           <button
             onClick={onClose}
-            className={`p-1.5 rounded-full border text-xs transition-colors ${
+            className={`p-1.5 rounded-button border text-xs transition-colors ${
               isLight
                 ? "bg-white border-[#DCD5C9] text-[#605549] hover:bg-[#E8E0D2]"
                 : "bg-[#1A1D1A] border-[#2C3325] text-[#A0A8B0] hover:text-white"
@@ -71,22 +71,22 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
               {article.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-2.5 py-1 rounded-full bg-[#6B7A3D]/15 text-[#6B7A3D] text-xs font-serif font-bold uppercase tracking-wider"
+                  className="px-2.5 py-1 bg-[#6B7A3D]/15 text-[#6B7A3D] text-xs font-bold uppercase tracking-wide"
                 >
                   {tag}
                 </span>
               ))}
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#8C5E3C] tracking-tight font-serif leading-tight">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#8C5E3C] tracking-tight leading-tight">
               {article.title}
             </h1>
 
-            <p className="text-base text-[#6B7A3D] font-serif italic">
+            <p className="text-base text-[#6B7A3D]">
               {article.subtitle}
             </p>
 
-            <div className="flex items-center space-x-4 text-xs text-[#786E65] pt-2 font-mono">
+            <div className="flex items-center space-x-4 text-xs text-[#786E65] pt-2">
               <span className="flex items-center space-x-1">
                 <User className="w-3.5 h-3.5 text-[#8C5E3C]" />
                 <span>{article.author}</span>
@@ -110,7 +110,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
           {/* Bottom Callout (sample articles only) */}
           {!article.community && (
             <div
-              className={`shadow-soft mt-8 p-6 rounded-2xl space-y-3 border ${
+              className={`shadow-soft mt-8 p-6 space-y-3 border ${
                 isLight
                   ? "bg-[#F2ECE1] border-[#DCD5C9] text-[#2C2825]"
                   : "bg-[#1A1D1A] border-[#2C3325] text-[#F5F2EA]"
@@ -118,7 +118,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
             >
               <div className="flex items-center space-x-2 text-[#6B7A3D]">
                 <Check className="w-5 h-5" />
-                <h4 className="font-serif font-bold text-sm">
+                <h4 className="font-bold text-sm">
                   Generated directly from terminal logs with zero manual
                   editing.
                 </h4>
@@ -132,7 +132,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
                   onClose();
                   onGetStarted();
                 }}
-                className="shadow-glow mt-2 px-5 py-2.5 rounded-full bg-[#6B7A3D] hover:bg-[#576431] text-[#FAF8F3] text-xs font-serif uppercase tracking-widest font-bold border border-[#576431] transition-colors"
+                className="shadow-glow mt-2 px-5 py-2.5 rounded-button bg-[#6B7A3D] hover:bg-[#576431] text-[#FAF8F3] text-sm font-bold border border-[#576431] transition-colors"
               >
                 Get WaitForIt for your projects →
               </button>
