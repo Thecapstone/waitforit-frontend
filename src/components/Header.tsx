@@ -66,7 +66,7 @@ export const Header: React.FC<HeaderProps> = ({
       }`}
     >
       <div
-        className={`max-w-7xl mx-auto px-3 sm:px-5 py-2.5 rounded-2xl border flex items-center justify-between transition-all duration-300 ${
+        className={`max-w-7xl mx-auto px-3 sm:px-5 py-2.5 border flex items-center justify-between transition-all duration-300 ${
           scrolled
             ? isLight
               ? "bg-[#FAF8F3]/85 backdrop-blur-md border-[#DCD5C9]/80 shadow-soft"
@@ -74,7 +74,7 @@ export const Header: React.FC<HeaderProps> = ({
             : "bg-transparent border-transparent"
         }`}
       >
-        {/* Brand Logo - Warm Brown WaitForIt with Lora Font */}
+        {/* Brand Logo - warm brown WaitForIt */}
         <div
           onClick={() => {
             setCurrentPage("home");
@@ -83,7 +83,7 @@ export const Header: React.FC<HeaderProps> = ({
           className="flex items-center space-x-3 cursor-pointer group"
         >
           <div
-            className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all duration-200 ${
+            className={`w-9 h-9 border flex items-center justify-center transition-all duration-200 ${
               isLight
                 ? "bg-[#8C5E3C]/10 border-[#8C5E3C]/30 text-[#8C5E3C] group-hover:bg-[#8C5E3C] group-hover:text-white"
                 : "bg-[#8C5E3C]/20 border-[#8C5E3C]/40 text-[#C49A6C] group-hover:bg-[#C49A6C] group-hover:text-black"
@@ -92,25 +92,19 @@ export const Header: React.FC<HeaderProps> = ({
             <Terminal className="w-4 h-4" />
           </div>
           <div className="flex flex-col">
-            <span className="font-serif font-extrabold text-xl tracking-tight text-[#8C5E3C] hover:text-[#704829] transition-colors">
+            <span className="font-bold text-xl tracking-tight text-[#8C5E3C] hover:text-[#704829] transition-colors">
               WaitForIt
             </span>
             <span
-              className={`text-[9px] uppercase tracking-widest font-mono ${isLight ? "text-[#786E65]" : "text-[#A0A8B0]"}`}
+              className={`text-[9px] uppercase tracking-wide ${isLight ? "text-[#786E65]" : "text-[#A0A8B0]"}`}
             >
               Developer Visibility
             </span>
           </div>
         </div>
 
-        {/* Desktop Navigation - pill rail */}
-        <nav
-          className={`hidden lg:flex items-center gap-0.5 p-1 rounded-full border shadow-soft ${
-            isLight
-              ? "bg-[#F2ECE1]/80 border-[#DCD5C9]/80"
-              : "bg-[#1A1D1A]/80 border-[#2C3325]"
-          }`}
-        >
+        {/* Desktop Navigation */}
+        <nav className="hidden lg:flex items-center gap-1">
           {navItems.map((item) => {
             const isActive = currentPage === item.page;
             return (
@@ -120,7 +114,7 @@ export const Header: React.FC<HeaderProps> = ({
                 setCurrentPage={setCurrentPage}
                 smooth
                 aria-current={isActive ? "page" : undefined}
-                className={`px-3.5 py-1.5 text-xs font-serif tracking-wide transition-all duration-200 rounded-full ${
+                className={`px-3.5 py-1.5 text-xs tracking-wide transition-all duration-200 rounded-button ${
                   isActive
                     ? isLight
                       ? "bg-[#6B7A3D] text-white font-medium shadow-glow"
@@ -140,7 +134,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="hidden md:flex items-center space-x-2.5">
           <button
             onClick={onToggleTheme}
-            className={`w-9 h-9 rounded-full border flex items-center justify-center transition-all hover:-translate-y-0.5 ${
+            className={`w-9 h-9 rounded-button border flex items-center justify-center transition-all hover:-translate-y-0.5 ${
               isLight
                 ? "bg-[#F2ECE1] border-[#DCD5C9] text-[#8C5E3C] hover:bg-[#E8E0D2]"
                 : "bg-[#1A1D1A] border-[#2C3325] text-[#D8E0CC] hover:bg-[#252A25]"
@@ -157,7 +151,7 @@ export const Header: React.FC<HeaderProps> = ({
                 setCurrentPage("dashboard");
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
-              className={`p-2 rounded-full border text-xs flex items-center justify-center transition-all ${
+              className={`p-2 rounded-button border text-xs flex items-center justify-center transition-all ${
                 isLight
                   ? "bg-[#F2ECE1] text-[#6B7A3D] border-[#DCD5C9] hover:bg-[#E8E0D2]"
                   : "bg-[#1A1D1A] text-[#8FAF9A] border-[#2C3325] hover:bg-[#252A25]"
@@ -175,7 +169,7 @@ export const Header: React.FC<HeaderProps> = ({
                 setCurrentPage("profile");
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
-              className={`px-3 py-2 rounded-full border text-xs flex items-center gap-2 transition-all ${
+              className={`px-3 py-2 rounded-button border text-xs flex items-center gap-2 transition-all ${
                 isLight
                   ? "bg-[#F2ECE1] text-[#6B7A3D] border-[#DCD5C9] hover:bg-[#E8E0D2]"
                   : "bg-[#1A1D1A] text-[#8FAF9A] border-[#2C3325] hover:bg-[#252A25]"
@@ -193,7 +187,7 @@ export const Header: React.FC<HeaderProps> = ({
                 setCurrentPage("capsules");
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
-              className={`px-3 py-2 rounded-full border text-xs transition-all ${isLight ? "bg-[#F2ECE1] text-[#6B7A3D] border-[#DCD5C9] hover:bg-[#E8E0D2]" : "bg-[#1A1D1A] text-[#8FAF9A] border-[#2C3325] hover:bg-[#252A25]"}`}
+              className={`px-3 py-2 rounded-button border text-xs transition-all ${isLight ? "bg-[#F2ECE1] text-[#6B7A3D] border-[#DCD5C9] hover:bg-[#E8E0D2]" : "bg-[#1A1D1A] text-[#8FAF9A] border-[#2C3325] hover:bg-[#252A25]"}`}
             >
               Collections
             </button>
@@ -205,7 +199,7 @@ export const Header: React.FC<HeaderProps> = ({
                 setCurrentPage("settings");
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
-              className={`p-2 rounded-full border text-xs flex items-center justify-center transition-all ${
+              className={`p-2 rounded-button border text-xs flex items-center justify-center transition-all ${
                 isLight
                   ? "bg-[#F2ECE1] text-[#6B7A3D] border-[#DCD5C9] hover:bg-[#E8E0D2]"
                   : "bg-[#1A1D1A] text-[#8FAF9A] border-[#2C3325] hover:bg-[#252A25]"
@@ -220,7 +214,7 @@ export const Header: React.FC<HeaderProps> = ({
           {currentUser ? (
             <button
               onClick={onLogout}
-              className={`px-3 py-2 rounded-full text-xs font-mono flex items-center space-x-1.5 border transition-all ${
+              className={`px-3 py-2 rounded-button text-xs flex items-center space-x-1.5 border transition-all ${
                 isLight
                   ? "bg-[#F2ECE1] text-[#554D44] border-[#DCD5C9] hover:border-[#8C5E3C]"
                   : "bg-[#1A1D1A] text-[#A0A8B0] border-[#2C3325] hover:border-[#8C5E3C]"
@@ -237,7 +231,7 @@ export const Header: React.FC<HeaderProps> = ({
                 setCurrentPage("login");
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
-              className={`px-3 py-2 rounded-full text-xs font-mono flex items-center space-x-1.5 border transition-all ${
+              className={`px-3 py-2 rounded-button text-xs flex items-center space-x-1.5 border transition-all ${
                 currentPage === "login"
                   ? "bg-[#6B7A3D]/20 text-[#6B7A3D] border-[#6B7A3D]"
                   : isLight
@@ -253,7 +247,7 @@ export const Header: React.FC<HeaderProps> = ({
           {/* We're Live: shimmer + twinkling sparkles, routes to How It Works */}
           <button
             onClick={onLiveClick}
-            className="live-shimmer shadow-glow px-4 py-2 rounded-full bg-gradient-to-r from-[#8C5E3C] to-[#C49A6C] text-[#FAF8F3] text-xs font-serif uppercase tracking-wider font-semibold border border-[#8C5E3C] flex items-center space-x-2 transition-all duration-200 transform hover:-translate-y-0.5"
+            className="live-shimmer shadow-glow px-4 py-2 rounded-button bg-gradient-to-r from-[#8C5E3C] to-[#C49A6C] text-[#FAF8F3] text-sm font-semibold border border-[#8C5E3C] flex items-center space-x-2 transition-all duration-200 transform hover:-translate-y-0.5"
           >
             <Sparkles className="sparkle-twinkle w-3.5 h-3.5" />
             <span>We're Live</span>
@@ -265,7 +259,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={onToggleTheme}
             aria-label={isLight ? "Switch to dark theme" : "Switch to light theme"}
-            className={`md:hidden p-2 rounded-full border text-xs ${
+            className={`md:hidden p-2 rounded-button border text-xs ${
               isLight
                 ? "bg-[#F2ECE1] border-[#DCD5C9] text-[#8C5E3C]"
                 : "bg-[#1A1D1A] border-[#2C3325] text-[#D8E0CC]"
@@ -280,7 +274,7 @@ export const Header: React.FC<HeaderProps> = ({
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`p-2 rounded-full border ${
+            className={`p-2 rounded-button border ${
               isLight
                 ? "bg-[#F2ECE1] border-[#DCD5C9] text-[#2C2825]"
                 : "bg-[#1A1D1A] border-[#2C3325] text-[#F5F2EA]"
@@ -298,7 +292,7 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div
-          className={`lg:hidden max-w-7xl mx-auto mt-2 rounded-2xl border shadow-lift px-4 pt-4 pb-5 space-y-2 animate-fadeIn ${
+          className={`lg:hidden max-w-7xl mx-auto mt-2 border shadow-lift px-4 pt-4 pb-5 space-y-2 animate-fadeIn ${
             isLight
               ? "bg-[#FAF8F3]/95 backdrop-blur-md border-[#DCD5C9] text-[#2C2825]"
               : "bg-[#171A17]/95 backdrop-blur-md border-[#2C3325] text-[#F5F2EA]"
@@ -311,7 +305,7 @@ export const Header: React.FC<HeaderProps> = ({
                 setCurrentPage(item.page);
                 setMobileMenuOpen(false);
               }}
-              className={`w-full text-left px-3 py-2.5 rounded-xl text-sm font-serif ${
+              className={`w-full text-left px-3 py-2.5 rounded-button text-sm ${
                 currentPage === item.page
                   ? "bg-[#6B7A3D] text-white font-medium"
                   : isLight
@@ -331,7 +325,7 @@ export const Header: React.FC<HeaderProps> = ({
                   setCurrentPage("dashboard");
                   setMobileMenuOpen(false);
                 }}
-                className="w-full text-center py-2.5 rounded-xl bg-[#6B7A3D]/15 text-[#6B7A3D] text-xs font-mono border border-[#6B7A3D]/40 flex items-center justify-center space-x-2"
+                className="w-full text-center py-2.5 rounded-button bg-[#6B7A3D]/15 text-[#6B7A3D] text-xs border border-[#6B7A3D]/40 flex items-center justify-center space-x-2"
               >
                 <Shield className="w-4 h-4" />
                 <span>Admin Dashboard</span>
@@ -345,7 +339,7 @@ export const Header: React.FC<HeaderProps> = ({
                     setCurrentPage("profile");
                     setMobileMenuOpen(false);
                   }}
-                  className={`rounded-full py-2.5 border text-xs font-mono flex items-center justify-center gap-2 ${isLight ? "border-[#DCD5C9] bg-[#F2ECE1] text-[#6B7A3D]" : "border-[#2C3325] bg-[#1A1D1A] text-[#8FAF9A]"}`}
+                  className={`rounded-button py-2.5 border text-xs flex items-center justify-center gap-2 ${isLight ? "border-[#DCD5C9] bg-[#F2ECE1] text-[#6B7A3D]" : "border-[#2C3325] bg-[#1A1D1A] text-[#8FAF9A]"}`}
                 >
                   <UserCircle className="h-4 w-4" /> Profile
                 </button>
@@ -354,7 +348,7 @@ export const Header: React.FC<HeaderProps> = ({
                     setCurrentPage("capsules");
                     setMobileMenuOpen(false);
                   }}
-                  className={`rounded-full py-2.5 border text-xs font-mono flex items-center justify-center gap-2 ${isLight ? "border-[#DCD5C9] bg-[#F2ECE1] text-[#6B7A3D]" : "border-[#2C3325] bg-[#1A1D1A] text-[#8FAF9A]"}`}
+                  className={`rounded-button py-2.5 border text-xs flex items-center justify-center gap-2 ${isLight ? "border-[#DCD5C9] bg-[#F2ECE1] text-[#6B7A3D]" : "border-[#2C3325] bg-[#1A1D1A] text-[#8FAF9A]"}`}
                 >
                   Collections
                 </button>
@@ -363,7 +357,7 @@ export const Header: React.FC<HeaderProps> = ({
                     setCurrentPage("settings");
                     setMobileMenuOpen(false);
                   }}
-                  className={`rounded-full py-2.5 border text-xs font-mono flex items-center justify-center gap-2 ${isLight ? "border-[#DCD5C9] bg-[#F2ECE1] text-[#6B7A3D]" : "border-[#2C3325] bg-[#1A1D1A] text-[#8FAF9A]"}`}
+                  className={`rounded-button py-2.5 border text-xs flex items-center justify-center gap-2 ${isLight ? "border-[#DCD5C9] bg-[#F2ECE1] text-[#6B7A3D]" : "border-[#2C3325] bg-[#1A1D1A] text-[#8FAF9A]"}`}
                 >
                   <Settings className="h-4 w-4" /> Settings
                 </button>
@@ -376,7 +370,7 @@ export const Header: React.FC<HeaderProps> = ({
                   onLogout();
                   setMobileMenuOpen(false);
                 }}
-                className="w-full text-center py-2.5 rounded-xl bg-[#8C5E3C]/15 text-[#8C5E3C] text-xs font-mono border border-[#8C5E3C]/40 flex items-center justify-center space-x-2"
+                className="w-full text-center py-2.5 rounded-button bg-[#8C5E3C]/15 text-[#8C5E3C] text-xs border border-[#8C5E3C]/40 flex items-center justify-center space-x-2"
               >
                 <LogOut className="w-4 h-4" />
                 <span>Logout</span>
@@ -387,7 +381,7 @@ export const Header: React.FC<HeaderProps> = ({
                   setCurrentPage("login");
                   setMobileMenuOpen(false);
                 }}
-                className="w-full text-center py-2.5 rounded-xl bg-[#6B7A3D]/15 text-[#6B7A3D] text-xs font-mono border border-[#6B7A3D]/40 flex items-center justify-center space-x-2"
+                className="w-full text-center py-2.5 rounded-button bg-[#6B7A3D]/15 text-[#6B7A3D] text-xs border border-[#6B7A3D]/40 flex items-center justify-center space-x-2"
               >
                 <UserCircle className="w-4 h-4" />
                 <span>Sign In</span>
@@ -399,7 +393,7 @@ export const Header: React.FC<HeaderProps> = ({
                 onLiveClick();
                 setMobileMenuOpen(false);
               }}
-              className="live-shimmer w-full text-center py-2.5 rounded-xl bg-gradient-to-r from-[#8C5E3C] to-[#C49A6C] text-white text-xs font-serif uppercase tracking-wider font-semibold border border-[#8C5E3C] flex items-center justify-center space-x-2"
+              className="live-shimmer w-full text-center py-2.5 rounded-button bg-gradient-to-r from-[#8C5E3C] to-[#C49A6C] text-white text-sm font-semibold border border-[#8C5E3C] flex items-center justify-center space-x-2"
             >
               <Sparkles className="sparkle-twinkle w-4 h-4" />
               <span>We're Live</span>
