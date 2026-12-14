@@ -20,7 +20,7 @@ export const ArticleBody: React.FC<ArticleBodyProps> = ({
           return (
             <h2
               key={index}
-              className={`text-xl font-serif font-bold text-[#8C5E3C] pt-4 pb-1 border-b ${
+              className={`text-xl font-bold text-[#8C5E3C] pt-4 pb-1 border-b ${
                 isLight ? "border-[#DCD5C9]" : "border-[#2C3325]"
               }`}
             >
@@ -32,7 +32,7 @@ export const ArticleBody: React.FC<ArticleBodyProps> = ({
           return (
             <h3
               key={index}
-              className="text-lg font-serif font-semibold text-[#2C2825] dark:text-[#8C5E3C] pt-3"
+              className="text-lg font-semibold text-[#2C2825] dark:text-[#8C5E3C] pt-3"
             >
               {paragraph.replace("### ", "")}
             </h3>
@@ -43,7 +43,7 @@ export const ArticleBody: React.FC<ArticleBodyProps> = ({
           return (
             <div
               key={index}
-              className={`shadow-soft my-4 p-4 rounded-xl font-mono text-xs overflow-x-auto border ${
+              className={`shadow-soft my-4 p-4 font-mono text-xs overflow-x-auto border ${
                 isLight
                   ? "bg-[#212521] text-[#A8C898] border-[#323832]"
                   : "bg-[#0B0C0B] text-[#A8C898] border-[#2C3325]"

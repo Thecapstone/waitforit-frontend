@@ -436,14 +436,14 @@ export const AccountPages: React.FC<AccountPagesProps> = ({
             {capsule.description || "No capsule description."}
           </p>
           {stack.length > 0 && (
-            <p className="flex flex-wrap items-center gap-1.5 font-mono text-[11px] text-[#6B7A3D]">
+            <p className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#6B7A3D]">
               <Code2 className="h-3.5 w-3.5" />
               {stack.join(" · ")}
             </p>
           )}
         </div>
         <div
-          className={`flex items-center gap-4 border-t pt-4 font-mono text-xs ${s.line} ${s.muted}`}
+          className={`flex items-center gap-4 border-t pt-4 text-xs ${s.line} ${s.muted}`}
         >
           <span>{capsule.logs?.length || 0} logs</span>
           <span>{capsule.articles?.length || 0} articles</span>
@@ -488,7 +488,7 @@ export const AccountPages: React.FC<AccountPagesProps> = ({
           {showCapsule ? `${log.capsule.title} · ` : ""}
           {formatDate(log.created_at)}
         </span>
-        <span className="flex shrink-0 items-center gap-1 font-serif font-bold text-[#6B7A3D] transition-transform group-hover:translate-x-1">
+        <span className="flex shrink-0 items-center gap-1 font-bold text-[#6B7A3D] transition-transform group-hover:translate-x-1">
           Open <ArrowRight className="h-3.5 w-3.5" />
         </span>
       </div>
@@ -515,7 +515,7 @@ export const AccountPages: React.FC<AccountPagesProps> = ({
           <CalendarDays className="h-3.5 w-3.5 text-[#8C5E3C]" />
           {formatDate(article.created_at)}
         </span>
-        <span className="flex items-center gap-1 font-serif font-bold text-[#6B7A3D] transition-transform group-hover:translate-x-1">
+        <span className="flex items-center gap-1 font-bold text-[#6B7A3D] transition-transform group-hover:translate-x-1">
           Read Story <ArrowRight className="h-3.5 w-3.5" />
         </span>
       </div>
@@ -530,14 +530,14 @@ export const AccountPages: React.FC<AccountPagesProps> = ({
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
       <div className="space-y-1">
         <span className={s.eyebrow}>{eyebrow}</span>
-        <h2 className="text-2xl font-serif font-bold text-[#8C5E3C]">
+        <h2 className="text-2xl font-bold text-[#8C5E3C]">
           {title}
         </h2>
       </div>
       {action && (
         <button
           onClick={() => goTo(action.page)}
-          className="inline-flex items-center gap-1 text-xs font-serif font-bold uppercase tracking-wider text-[#6B7A3D] hover:underline"
+          className="inline-flex items-center gap-1 text-sm font-bold text-[#6B7A3D] hover:underline"
         >
           {action.label} <ArrowRight className="h-3.5 w-3.5" />
         </button>
@@ -640,7 +640,7 @@ export const AccountPages: React.FC<AccountPagesProps> = ({
       {message && (
         <div
           role="status"
-          className="shadow-soft flex items-center justify-between gap-4 rounded-xl border border-[#6B7A3D]/30 bg-[#6B7A3D]/15 p-3.5 text-xs font-serif font-bold text-[#6B7A3D]"
+          className="shadow-soft flex items-center justify-between gap-4 border border-[#6B7A3D]/30 bg-[#6B7A3D]/15 p-3.5 text-xs font-bold text-[#6B7A3D]"
         >
           <span>{message}</span>
           <button aria-label="Dismiss message" onClick={() => setMessage("")}>
@@ -650,7 +650,7 @@ export const AccountPages: React.FC<AccountPagesProps> = ({
       )}
 
       {loading ? (
-        <p className={`py-10 text-sm font-serif ${s.muted}`}>
+        <p className={`py-10 text-sm ${s.muted}`}>
           Loading your collection...
         </p>
       ) : (
@@ -665,16 +665,16 @@ export const AccountPages: React.FC<AccountPagesProps> = ({
                       <img
                         src={profile.avatar_url}
                         alt="Profile avatar"
-                        className={`h-24 w-24 shrink-0 rounded-2xl border object-cover shadow-soft ${s.line}`}
+                        className={`h-24 w-24 shrink-0 border object-cover shadow-soft ${s.line}`}
                       />
                     ) : (
-                      <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl border border-[#6B7A3D]/30 bg-[#6B7A3D]/10 text-3xl font-serif font-bold text-[#6B7A3D]">
+                      <div className="flex h-24 w-24 shrink-0 items-center justify-center border border-[#6B7A3D]/30 bg-[#6B7A3D]/10 text-3xl font-bold text-[#6B7A3D]">
                         {displayName.slice(0, 1).toUpperCase()}
                       </div>
                     )}
                     <div className="min-w-0 flex-1 space-y-3">
                       <div className="flex flex-wrap items-center gap-3">
-                        <h2 className="text-2xl font-serif font-bold text-[#8C5E3C]">
+                        <h2 className="text-2xl font-bold text-[#8C5E3C]">
                           {displayName}
                         </h2>
                         <button
@@ -745,11 +745,11 @@ export const AccountPages: React.FC<AccountPagesProps> = ({
                         onClick={() => goTo(target)}
                         className={`${s.panel} ${s.interactive} p-4`}
                       >
-                        <p className="text-2xl font-serif font-bold text-[#8C5E3C]">
+                        <p className="text-2xl font-bold text-[#8C5E3C]">
                           {value}
                         </p>
                         <p
-                          className={`mt-1 text-[10px] font-serif font-bold uppercase tracking-wider ${s.muted}`}
+                          className={`mt-1 text-[10px] font-bold uppercase tracking-wide ${s.muted}`}
                         >
                           {label}
                         </p>
@@ -887,7 +887,7 @@ export const AccountPages: React.FC<AccountPagesProps> = ({
                         className={`group grid w-full grid-cols-[36px_1fr_auto] items-center gap-4 px-5 py-4 text-left transition-colors hover:bg-[#8C5E3C]/5 ${s.line}`}
                       >
                         <span
-                          className={`flex h-9 w-9 items-center justify-center rounded-xl border ${
+                          className={`flex h-9 w-9 items-center justify-center border ${
                             activity.kind === "log"
                               ? "border-[#6B7A3D]/30 bg-[#6B7A3D]/10 text-[#6B7A3D]"
                               : "border-[#8C5E3C]/30 bg-[#8C5E3C]/10 text-[#8C5E3C]"
@@ -902,7 +902,7 @@ export const AccountPages: React.FC<AccountPagesProps> = ({
                           )}
                         </span>
                         <span className="min-w-0">
-                          <span className="block truncate text-sm font-serif font-bold transition-colors group-hover:text-[#6B7A3D]">
+                          <span className="block truncate text-sm font-bold transition-colors group-hover:text-[#6B7A3D]">
                             {activity.title}
                           </span>
                           <span className={`mt-0.5 block text-xs ${s.muted}`}>
@@ -1011,7 +1011,7 @@ export const AccountPages: React.FC<AccountPagesProps> = ({
               >
                 <div className="space-y-2">
                   <span className={s.eyebrow}>From recorded work</span>
-                  <h2 className="flex items-center gap-2 text-2xl font-serif font-bold text-[#8C5E3C]">
+                  <h2 className="flex items-center gap-2 text-2xl font-bold text-[#8C5E3C]">
                     <Sparkles className="h-5 w-5 text-[#6B7A3D]" />
                     Generate an article
                   </h2>
@@ -1124,12 +1124,12 @@ export const AccountPages: React.FC<AccountPagesProps> = ({
                     <div
                       className={`flex items-center justify-between ${s.muted}`}
                     >
-                      <span className="text-xs font-serif font-bold uppercase tracking-wider">
+                      <span className="text-xs font-bold uppercase tracking-wide">
                         {stat.label}
                       </span>
                       {stat.icon}
                     </div>
-                    <p className="text-lg font-serif font-bold">{stat.value}</p>
+                    <p className="text-lg font-bold">{stat.value}</p>
                   </div>
                 ))}
               </section>
@@ -1274,7 +1274,7 @@ export const AccountPages: React.FC<AccountPagesProps> = ({
                           title: event.target.value,
                         })
                       }
-                      className={`${s.input} !font-serif text-base`}
+                      className={`${s.input} text-base`}
                     />
                   </label>
                   <label className={s.label}>
@@ -1319,7 +1319,7 @@ export const AccountPages: React.FC<AccountPagesProps> = ({
                   />
                   {selectedArticleEntry.conclusion && (
                     <section
-                      className={`shadow-soft space-y-2 rounded-2xl border p-6 ${s.line} ${
+                      className={`shadow-soft space-y-2 border p-6 ${s.line} ${
                         s.isLight ? "bg-[#F2ECE1]" : "bg-[#131513]"
                       }`}
                     >
@@ -1355,13 +1355,13 @@ export const AccountPages: React.FC<AccountPagesProps> = ({
                         className={`flex flex-wrap items-center justify-between gap-4 p-5 ${s.line}`}
                       >
                         <div>
-                          <p className="font-serif font-bold">
+                          <p className="font-bold">
                             {capsule.title}
                           </p>
                           <p className={`mt-1 ${s.meta}`}>Daily log windows</p>
                         </div>
                         <div
-                          className={`inline-flex gap-1 rounded-full border p-1 ${s.line}`}
+                          className={`inline-flex gap-1 border p-1 ${s.line}`}
                         >
                           {(
                             [
@@ -1378,7 +1378,7 @@ export const AccountPages: React.FC<AccountPagesProps> = ({
                                   void saveAggregation(capsule, mode)
                                 }
                                 aria-pressed={active}
-                                className={`rounded-full px-3.5 py-1.5 text-[11px] font-serif font-bold uppercase tracking-wider transition-colors ${
+                                className={`rounded-button px-3.5 py-1.5 text-xs font-bold transition-colors ${
                                   active
                                     ? "bg-[#6B7A3D] text-[#FAF8F3]"
                                     : `${s.muted} hover:text-[#6B7A3D]`
@@ -1408,7 +1408,7 @@ export const AccountPages: React.FC<AccountPagesProps> = ({
                     <span className={s.eyebrow}>
                       {subscription?.plan_code || "Capsule monthly"}
                     </span>
-                    <p className="text-2xl font-serif font-bold">
+                    <p className="text-2xl font-bold">
                       {subscription
                         ? `${subscription.currency} ${(subscription.amount / 100).toLocaleString()} / month`
                         : "Loading plan..."}

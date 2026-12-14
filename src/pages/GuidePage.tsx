@@ -14,7 +14,7 @@ interface GuidePageProps {
 function withCode(text: string) {
   return text.split(/(`[^`]+`)/).map((part, i) =>
     part.startsWith("`") && part.endsWith("`") ? (
-      <code key={i} className="font-mono text-[0.92em] px-1 rounded bg-[#8C5E3C]/10">
+      <code key={i} className="font-mono text-[0.92em] px-1 bg-[#8C5E3C]/10">
         {part.slice(1, -1)}
       </code>
     ) : (
@@ -40,10 +40,10 @@ export const GuidePage: React.FC<GuidePageProps> = ({
       }`}
     >
       <header className="space-y-4">
-        <span className="text-xs font-serif font-bold uppercase tracking-widest text-[#8C5E3C]">
+        <span className="text-xs font-bold uppercase tracking-wide text-[#8C5E3C]">
           {guide.kind}
         </span>
-        <h1 className="text-4xl sm:text-5xl font-serif font-extrabold text-[#8C5E3C] tracking-tight">
+        <h1 className="text-4xl sm:text-5xl font-bold text-[#8C5E3C] tracking-tight">
           {guide.title}
         </h1>
         <p className={`text-base leading-relaxed ${body}`}>{guide.intro}</p>
@@ -51,7 +51,7 @@ export const GuidePage: React.FC<GuidePageProps> = ({
 
       {guide.sections.map((section) => (
         <section key={section.heading} className="space-y-4">
-          <h2 className="text-2xl font-serif font-bold text-[#8C5E3C]">
+          <h2 className="text-2xl font-bold text-[#8C5E3C]">
             {section.heading}
           </h2>
           {section.paragraphs?.map((p) => (
@@ -68,7 +68,7 @@ export const GuidePage: React.FC<GuidePageProps> = ({
           )}
           {section.code && (
             <pre
-              className={`text-xs font-mono leading-relaxed p-5 rounded-2xl border overflow-x-auto ${
+              className={`text-xs font-mono leading-relaxed p-5 border overflow-x-auto ${
                 isLight
                   ? "bg-[#F2ECE1] border-[#DCD5C9] text-[#2C2825]"
                   : "bg-[#111315] border-[#2C3325] text-[#D8E0CC]"
@@ -81,21 +81,21 @@ export const GuidePage: React.FC<GuidePageProps> = ({
       ))}
 
       <div
-        className={`shadow-soft border rounded-3xl p-8 text-center space-y-6 ${
+        className={`shadow-soft border p-8 text-center space-y-6 ${
           isLight ? "bg-[#F2ECE1] border-[#DCD5C9]" : "bg-[#111315] border-[#2C3325]"
         }`}
       >
-        <h2 className="text-2xl font-serif font-bold text-[#8C5E3C]">
+        <h2 className="text-2xl font-bold text-[#8C5E3C]">
           Start logging engineering decisions from your terminal.
         </h2>
         {signUpCta}
       </div>
 
       <nav className="space-y-3">
-        <h2 className="text-sm font-serif font-bold uppercase tracking-widest text-[#8C5E3C]">
+        <h2 className="text-sm font-bold uppercase tracking-wide text-[#8C5E3C]">
           Related
         </h2>
-        <ul className="space-y-2 text-sm font-serif">
+        <ul className="space-y-2 text-sm">
           {related.map((g) => (
             <li key={g.slug}>
               <PageLink

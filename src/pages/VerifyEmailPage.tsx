@@ -55,17 +55,17 @@ export const VerifyEmailPage: React.FC<VerifyEmailPageProps> = ({
     <div className={`pt-28 pb-20 max-w-xl mx-auto px-4 transition-colors ${
       isLight ? 'text-[#2C2825]' : 'text-[#F5F2EA]'
     }`}>
-      <div className={`border rounded-3xl p-8 space-y-6 shadow-soft ${
+      <div className={`border p-8 space-y-6 shadow-soft ${
         isLight ? 'bg-[#F2ECE1]/80 border-[#DCD5C9]' : 'bg-[#1A1D1A]/80 border-[#2C3325]'
       }`}>
         <div className="space-y-2 text-center">
-          <div className="w-16 h-16 rounded-2xl bg-[#8C5E3C]/10 text-[#8C5E3C] border border-[#8C5E3C]/30 mx-auto flex items-center justify-center">
+          <div className="w-16 h-16 bg-[#8C5E3C]/10 text-[#8C5E3C] border border-[#8C5E3C]/30 mx-auto flex items-center justify-center">
             <MailCheck className="w-8 h-8" />
           </div>
-          <span className="text-xs font-serif font-bold uppercase tracking-widest text-[#8C5E3C]">
+          <span className="text-xs font-bold uppercase tracking-wide text-[#8C5E3C]">
             Email Verification
           </span>
-          <h1 className="text-2xl font-serif font-extrabold text-[#8C5E3C]">
+          <h1 className="text-2xl font-bold text-[#8C5E3C]">
             {status === 'verifying'
               ? 'Verifying your email'
               : status === 'success'
@@ -82,14 +82,14 @@ export const VerifyEmailPage: React.FC<VerifyEmailPageProps> = ({
         )}
 
         {status === 'success' && (
-          <div className="shadow-soft p-3.5 rounded-xl bg-[#6B7A3D]/15 border border-[#6B7A3D]/30 text-[#6B7A3D] text-xs flex items-center space-x-2">
+          <div className="shadow-soft p-3.5 bg-[#6B7A3D]/15 border border-[#6B7A3D]/30 text-[#6B7A3D] text-xs flex items-center space-x-2">
             <Check className="w-4 h-4" />
             <span>{message}</span>
           </div>
         )}
 
         {status === 'error' && (
-          <div className="shadow-soft p-3.5 rounded-xl bg-red-950/20 border border-red-500/40 text-red-700 dark:text-red-300 text-xs flex items-center space-x-2">
+          <div className="shadow-soft p-3.5 bg-red-950/20 border border-red-500/40 text-red-700 dark:text-red-300 text-xs flex items-center space-x-2">
             <AlertCircle className="w-4 h-4" />
             <span>{message}</span>
           </div>
@@ -98,7 +98,7 @@ export const VerifyEmailPage: React.FC<VerifyEmailPageProps> = ({
         {status !== 'verifying' && (
           <button
             onClick={() => setCurrentPage('login')}
-            className="w-full py-3 rounded-full bg-[#6B7A3D] text-[#FAF8F3] text-xs font-serif uppercase tracking-widest font-bold border border-[#576431]"
+            className="w-full py-3 rounded-button bg-[#6B7A3D] text-[#FAF8F3] text-sm font-bold border border-[#576431]"
           >
             {status === 'success' ? 'Sign In' : 'Back to Sign In'}
           </button>

@@ -70,7 +70,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({ currentUse
       />
 
       {message && (
-        <div role="status" className="shadow-soft flex items-center justify-between gap-4 rounded-xl border border-[#6B7A3D]/30 bg-[#6B7A3D]/15 p-3.5 text-xs font-serif font-bold text-[#6B7A3D]">
+        <div role="status" className="shadow-soft flex items-center justify-between gap-4 border border-[#6B7A3D]/30 bg-[#6B7A3D]/15 p-3.5 text-xs font-bold text-[#6B7A3D]">
           <span>{message}</span>
           <button aria-label="Dismiss message" onClick={() => setMessage('')}><X className="h-4 w-4" /></button>
         </div>
@@ -79,10 +79,10 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({ currentUse
       <section className="grid gap-6 lg:grid-cols-[1fr_2fr]">
         <div className={`${s.card} space-y-5 p-6`}>
           <div className={`flex items-center justify-between ${s.muted}`}>
-            <span className="text-xs font-serif font-bold uppercase tracking-wider">Access</span>
+            <span className="text-xs font-bold uppercase tracking-wide">Access</span>
             <ShieldCheck className="h-4 w-4 text-[#6B7A3D]" />
           </div>
-          <p className="text-2xl font-serif font-bold text-[#8C5E3C]">
+          <p className="text-2xl font-bold text-[#8C5E3C]">
             {subscription?.status === 'trialing' ? 'Free trial' : subscription?.status || 'Loading'}
           </p>
           <p className={`text-sm ${s.body}`}>{trialEnd ? `Your trial ends ${trialEnd}.` : 'NGN 1,000 monthly after the trial.'}</p>
@@ -109,11 +109,11 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({ currentUse
         <div className={`${s.panel} p-6`}>
           <div className="mb-5 flex items-center gap-3">
             <FolderGit2 className="h-5 w-5 text-[#8C5E3C]" />
-            <h2 className="text-lg font-serif font-bold text-[#8C5E3C]">Your capsules</h2>
+            <h2 className="text-lg font-bold text-[#8C5E3C]">Your capsules</h2>
             <span className={`ml-auto ${s.meta}`}>{capsules.length} capsules</span>
           </div>
           {loading ? (
-            <p className={`text-sm font-serif ${s.muted}`}>Loading workspace...</p>
+            <p className={`text-sm ${s.muted}`}>Loading workspace...</p>
           ) : capsules.length === 0 ? (
             <p className={`text-sm ${s.muted}`}>No capsules yet. Start one below.</p>
           ) : (
@@ -139,7 +139,7 @@ export const UserDashboardPage: React.FC<UserDashboardPageProps> = ({ currentUse
       <section className={`${s.card} max-w-2xl p-6 sm:p-8`}>
         <div className="mb-5 flex items-center gap-3">
           <Plus className="h-5 w-5 text-[#6B7A3D]" />
-          <h2 className="text-lg font-serif font-bold text-[#8C5E3C]">Create a capsule</h2>
+          <h2 className="text-lg font-bold text-[#8C5E3C]">Create a capsule</h2>
         </div>
         <form onSubmit={submitCapsule} className="space-y-5">
           <label className={s.label}>

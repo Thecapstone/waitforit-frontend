@@ -18,23 +18,23 @@ export function NotFoundPage({ setCurrentPage, theme }: NotFoundPageProps) {
 
   return (
     <section className="max-w-2xl mx-auto px-4 pt-36 pb-24 text-center space-y-6">
-      <p className="text-xs font-mono uppercase tracking-widest text-[#6B7A3D]">
+      <p className="text-xs uppercase tracking-wide text-[#6B7A3D]">
         404
       </p>
-      <h1 className="text-4xl font-serif font-extrabold text-[#8C5E3C]">
+      <h1 className="text-4xl font-bold text-[#8C5E3C]">
         Page not found
       </h1>
       <p className={isLight ? "text-[#605549]" : "text-[#A0A8B0]"}>
         There is no page at this address. It may have moved, or the link may be
         mistyped.
       </p>
-      <nav className="flex flex-wrap justify-center gap-3 text-sm font-serif">
+      <nav className="flex flex-wrap justify-center gap-3 text-sm">
         {links.map(({ page, label }) => (
           <PageLink
             key={page}
             page={page}
             setCurrentPage={setCurrentPage}
-            className="px-4 py-2 rounded-full border border-[#8C5E3C]/40 text-[#8C5E3C] hover:bg-[#8C5E3C]/10"
+            className="px-4 py-2 rounded-button border border-[#8C5E3C]/40 text-[#8C5E3C] hover:bg-[#8C5E3C]/10"
           >
             {label}
           </PageLink>

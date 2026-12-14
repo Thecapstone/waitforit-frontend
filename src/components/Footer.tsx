@@ -55,17 +55,17 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage, theme = 'light',
               onClick={() => { setCurrentPage('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
               className="flex items-center space-x-3 cursor-pointer group"
             >
-              <div className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all ${
+              <div className={`w-9 h-9 border flex items-center justify-center transition-all ${
                 isLight ? 'bg-[#8C5E3C]/10 border-[#8C5E3C]/30 text-[#8C5E3C]' : 'bg-[#8C5E3C]/20 border-[#8C5E3C]/40 text-[#C49A6C]'
               }`}>
                 <Terminal className="w-4 h-4" />
               </div>
-              <span className="font-serif font-extrabold text-2xl text-[#8C5E3C] tracking-tight">
+              <span className="font-bold text-2xl text-[#8C5E3C] tracking-tight">
                 WaitForIt
               </span>
             </div>
             
-            <p className="text-sm font-serif italic text-[#8C5E3C]">
+            <p className="text-sm text-[#8C5E3C]">
               "Preserving Engineering Decisions."
             </p>
             
@@ -75,11 +75,11 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage, theme = 'light',
 
             {/* Newsletter Input - Olive Button */}
             <div className="pt-2">
-              <span className={`block text-xs font-serif font-bold mb-2 ${isLight ? 'text-[#2C2825]' : 'text-[#F5F2EA]'}`}>
+              <span className={`block text-xs font-bold mb-2 ${isLight ? 'text-[#2C2825]' : 'text-[#F5F2EA]'}`}>
                 Stay updated as we build WaitForIt in public.
               </span>
               {subscribedMessage ? (
-                <div className="flex items-center space-x-2 text-xs text-[#6B7A3D] bg-[#6B7A3D]/10 px-3.5 py-2.5 rounded-xl border border-[#6B7A3D]/30 font-serif">
+                <div className="flex items-center space-x-2 text-xs text-[#6B7A3D] bg-[#6B7A3D]/10 px-3.5 py-2.5 border border-[#6B7A3D]/30">
                   <Check className="w-4 h-4" />
                   <span>{subscribedMessage}</span>
                 </div>
@@ -92,7 +92,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage, theme = 'light',
                     aria-label="Email address for the newsletter"
                     value={newsletterEmail}
                     onChange={(e) => setNewsletterEmail(e.target.value)}
-                    className={`text-xs rounded-xl px-3.5 py-2.5 focus:outline-none flex-grow border ${
+                    className={`text-xs px-3.5 py-2.5 focus:outline-none flex-grow border ${
                       isLight
                         ? 'bg-white border-[#DCD5C9] text-[#1C1917] placeholder-[#786E65] focus:border-[#6B7A3D]'
                         : 'bg-[#1A1D1A] border-[#2C3325] text-white placeholder-[#A0A8B0]/60 focus:border-[#6B7A3D]'
@@ -101,7 +101,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage, theme = 'light',
                   <button
                     type="submit"
                     disabled={loading}
-                    className="shadow-glow bg-[#6B7A3D] hover:bg-[#576431] text-[#FAF8F3] text-xs px-4 py-2.5 rounded-full font-serif uppercase tracking-wider font-semibold border border-[#576431] transition-colors flex items-center space-x-1"
+                    className="shadow-glow bg-[#6B7A3D] hover:bg-[#576431] text-[#FAF8F3] text-sm px-4 py-2.5 rounded-button font-semibold border border-[#576431] transition-colors flex items-center space-x-1"
                   >
                     <span>Subscribe</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -116,10 +116,10 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage, theme = 'light',
 
           {/* Column 1: Product */}
           <div className="space-y-3">
-            <h4 className={`text-xs font-serif font-bold uppercase tracking-wider ${isLight ? 'text-[#2C2825]' : 'text-[#F5F2EA]'}`}>
+            <h4 className={`text-xs font-bold uppercase tracking-wide ${isLight ? 'text-[#2C2825]' : 'text-[#F5F2EA]'}`}>
               Product
             </h4>
-            <ul className="space-y-2 text-xs font-serif">
+            <ul className="space-y-2 text-xs">
               <li>
                 <PageLink page="home" setCurrentPage={setCurrentPage} className="hover:text-[#8C5E3C] transition-colors">
                   Home
@@ -150,10 +150,10 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage, theme = 'light',
 
           {/* Column 2: Resources */}
           <div className="space-y-3">
-            <h4 className={`text-xs font-serif font-bold uppercase tracking-wider ${isLight ? 'text-[#2C2825]' : 'text-[#F5F2EA]'}`}>
+            <h4 className={`text-xs font-bold uppercase tracking-wide ${isLight ? 'text-[#2C2825]' : 'text-[#F5F2EA]'}`}>
               Resources
             </h4>
-            <ul className="space-y-2 text-xs font-serif">
+            <ul className="space-y-2 text-xs">
               <li>
                 <PageLink page="blog" setCurrentPage={setCurrentPage} className="hover:text-[#8C5E3C] transition-colors">
                   Blog
@@ -178,13 +178,13 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage, theme = 'light',
               ))}
               <li>
                 <span className="text-xs text-[#6B7A3D] flex items-center space-x-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#6B7A3D] animate-ping"></span>
+                  <span className="w-2 h-2 bg-[#6B7A3D] animate-ping"></span>
                   <span>Status: Operational</span>
                 </span>
               </li>
               {currentUser?.role === 'admin' && (
                 <li>
-                  <PageLink page="dashboard" setCurrentPage={setCurrentPage} className="text-[#6B7A3D] hover:underline transition-colors flex items-center space-x-1 font-mono">
+                  <PageLink page="dashboard" setCurrentPage={setCurrentPage} className="text-[#6B7A3D] hover:underline transition-colors flex items-center space-x-1">
                     <span>Metrics Dashboard</span>
                   </PageLink>
                 </li>
@@ -194,10 +194,10 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage, theme = 'light',
 
           {/* Column 3: Company */}
           <div className="space-y-3">
-            <h4 className={`text-xs font-serif font-bold uppercase tracking-wider ${isLight ? 'text-[#2C2825]' : 'text-[#F5F2EA]'}`}>
+            <h4 className={`text-xs font-bold uppercase tracking-wide ${isLight ? 'text-[#2C2825]' : 'text-[#F5F2EA]'}`}>
               Company
             </h4>
-            <ul className="space-y-2 text-xs font-serif">
+            <ul className="space-y-2 text-xs">
               <li>
                 <PageLink page="about" setCurrentPage={setCurrentPage} className="hover:text-[#8C5E3C] transition-colors">
                   About Us
@@ -229,7 +229,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage, theme = 'light',
 
         {/* Bottom Bar: Socials & Copyright */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs space-y-4 sm:space-y-0">
-          <p>© {new Date().getFullYear()} <span className="font-serif text-[#8C5E3C] font-bold">WaitForIt</span> Inc. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} <span className="text-[#8C5E3C] font-bold">WaitForIt</span> Inc. All rights reserved.</p>
 
           <div className={`flex items-center space-x-5 ${isLight ? 'text-[#605549]' : 'text-[#A0A8B0]'}`}>
             <a href="https://github.com" target="_blank" rel="noreferrer" className="hover:text-[#8C5E3C] transition-colors" title="GitHub">

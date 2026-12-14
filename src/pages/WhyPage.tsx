@@ -17,28 +17,28 @@ export const WhyPage: React.FC<WhyPageProps> = ({ setCurrentPage, signUpCta, the
     }`}>
       {/* Hero */}
       <div className="space-y-4 text-center">
-        <div className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-[#8C5E3C]/10 border border-[#8C5E3C]/30 text-[#8C5E3C] text-xs font-serif uppercase tracking-widest font-bold">
+        <div className="inline-flex items-center space-x-2 px-3 py-1.5 bg-[#8C5E3C]/10 border border-[#8C5E3C]/30 text-[#8C5E3C] text-xs uppercase tracking-wide font-bold">
           <HeartHandshake className="w-3.5 h-3.5" />
           <span>The Founder's Story</span>
         </div>
 
-        <h1 className="text-4xl sm:text-5xl font-serif font-extrabold text-[#8C5E3C] tracking-tight">
+        <h1 className="text-4xl sm:text-5xl font-bold text-[#8C5E3C] tracking-tight">
           Why WaitForIt Exists
         </h1>
 
-        <p className="text-base text-[#786E65] max-w-2xl mx-auto italic font-serif leading-relaxed">
+        <p className="text-base text-[#786E65] max-w-3xl mx-auto leading-relaxed">
           "Code tells us what was built. It doesn't always tell us why."
         </p>
       </div>
 
       {/* Section One: Building */}
-      <div className={`border rounded-3xl p-8 sm:p-10 space-y-4 shadow-soft ${
+      <div className={`border p-8 sm:p-10 space-y-4 shadow-soft ${
         isLight ? 'bg-[#F2ECE1]/70 border-[#DCD5C9]' : 'bg-[#1A1D1A]/70 border-[#2C3325]'
       }`}>
-        <span className="text-xs font-serif font-bold uppercase tracking-widest text-[#6B7A3D]">
+        <span className="text-xs font-bold uppercase tracking-wide text-[#6B7A3D]">
           Section 01 — Building
         </span>
-        <h2 className="text-2xl font-serif font-bold text-[#8C5E3C]">
+        <h2 className="text-2xl font-bold text-[#8C5E3C]">
           It started with a backend project.
         </h2>
         <div className={`space-y-3 text-sm leading-relaxed ${isLight ? 'text-[#4A423A]' : 'text-[#A0A8B0]'}`}>
@@ -52,13 +52,13 @@ export const WhyPage: React.FC<WhyPageProps> = ({ setCurrentPage, signUpCta, the
       </div>
 
       {/* Section Two: The Realization */}
-      <div className={`border rounded-3xl p-8 sm:p-10 space-y-4 shadow-soft ${
+      <div className={`border p-8 sm:p-10 space-y-4 shadow-soft ${
         isLight ? 'bg-[#F2ECE1]/70 border-[#DCD5C9]' : 'bg-[#1A1D1A]/70 border-[#2C3325]'
       }`}>
-        <span className="text-xs font-serif font-bold uppercase tracking-widest text-[#8C5E3C]">
+        <span className="text-xs font-bold uppercase tracking-wide text-[#8C5E3C]">
           Section 02 — The Realization
         </span>
-        <h2 className="text-2xl font-serif font-bold text-[#8C5E3C]">
+        <h2 className="text-2xl font-bold text-[#8C5E3C]">
           I couldn't explain how I got there.
         </h2>
         <div className={`space-y-3 text-sm leading-relaxed ${isLight ? 'text-[#4A423A]' : 'text-[#A0A8B0]'}`}>
@@ -72,12 +72,12 @@ export const WhyPage: React.FC<WhyPageProps> = ({ setCurrentPage, signUpCta, the
       </div>
 
       {/* Section Three: Searching & The Big Quote */}
-      <div className={`border rounded-3xl p-8 sm:p-12 space-y-6 shadow-lift relative overflow-hidden ${
+      <div className={`border p-8 sm:p-12 space-y-6 shadow-lift relative overflow-hidden ${
         isLight ? 'bg-white border-[#8C5E3C]' : 'bg-[#111315] border-[#8C5E3C]'
       }`}>
         <Quote className="w-10 h-10 text-[#8C5E3C] opacity-40" />
 
-        <h3 className="text-2xl sm:text-3xl font-bold font-serif text-[#8C5E3C] leading-snug">
+        <h3 className="text-2xl sm:text-3xl font-bold text-[#8C5E3C] leading-snug">
           "When you revisit an engineering decision, will you remember why you made it?"
         </h3>
 
@@ -92,30 +92,30 @@ export const WhyPage: React.FC<WhyPageProps> = ({ setCurrentPage, signUpCta, the
       </div>
 
       {/* Section Four: The Idea */}
-      <div className={`border rounded-3xl p-8 sm:p-10 space-y-4 shadow-soft ${
+      <div className={`border p-8 sm:p-10 space-y-4 shadow-soft ${
         isLight ? 'bg-[#F2ECE1]/70 border-[#DCD5C9]' : 'bg-[#1A1D1A]/70 border-[#2C3325]'
       }`}>
-        <span className="text-xs font-serif font-bold uppercase tracking-widest text-[#6B7A3D]">
+        <span className="text-xs font-bold uppercase tracking-wide text-[#6B7A3D]">
           Section 04 — The Idea
         </span>
-        <h2 className="text-2xl font-serif font-bold text-[#8C5E3C]">
+        <h2 className="text-2xl font-bold text-[#8C5E3C]">
           Engineering knowledge shouldn't disappear.
         </h2>
         <div className={`space-y-3 text-sm leading-relaxed ${isLight ? 'text-[#4A423A]' : 'text-[#A0A8B0]'}`}>
           <p>
             Software isn't only the final product. It's every failed experiment, every architecture discussion, every debugging breakthrough, and every trade-off. When an engineer moves on, all of that usually leaves with them.
           </p>
-          <p className="text-[#8C5E3C] font-serif font-bold text-base border-l-2 border-[#6B7A3D] pl-3 py-0.5">
+          <p className="text-[#8C5E3C] font-bold text-base border-l-2 border-[#6B7A3D] pl-3 py-0.5">
             The most important part of building software is often everything you had to figure out along the way. That belief became WaitForIt.
           </p>
         </div>
       </div>
 
       {/* Final CTA */}
-      <div className={`shadow-soft border rounded-3xl p-8 text-center space-y-6 ${
+      <div className={`shadow-soft border p-8 text-center space-y-6 ${
         isLight ? 'bg-[#F2ECE1] border-[#DCD5C9]' : 'bg-[#111315] border-[#2C3325]'
       }`}>
-        <h3 className="text-2xl font-serif font-bold text-[#8C5E3C]">Ready to preserve the why behind your work?</h3>
+        <h3 className="text-2xl font-bold text-[#8C5E3C]">Ready to preserve the why behind your work?</h3>
         {signUpCta}
       </div>
     </div>

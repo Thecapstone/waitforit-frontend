@@ -173,7 +173,7 @@ export default function App({ url }: AppProps = {}) {
 
   return (
     <div
-      className={`min-h-screen font-sans flex flex-col justify-between transition-colors duration-300 ${
+      className={`min-h-screen flex flex-col justify-between transition-colors duration-300 ${
         isLight
           ? "text-[#2C2825] selection:bg-[#8C5E3C] selection:text-white"
           : "text-[#F5F2EA] selection:bg-[#6B7A3D] selection:text-white"

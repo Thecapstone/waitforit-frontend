@@ -62,7 +62,7 @@ export const NewsletterPanel: React.FC<{ theme?: Theme }> = ({
       {error && (
         <p
           role="alert"
-          className="p-3.5 rounded-xl bg-red-600/10 border border-red-600/30 text-red-600 text-xs"
+          className="p-3.5 bg-red-600/10 border border-red-600/30 text-red-600 text-xs"
         >
           {error}
         </p>
@@ -78,12 +78,12 @@ export const NewsletterPanel: React.FC<{ theme?: Theme }> = ({
             {STATUSES.map((status) => (
               <div
                 key={status}
-                className={`p-6 rounded-2xl border shadow-soft ${card}`}
+                className={`p-6 border shadow-soft ${card}`}
               >
-                <div className="text-xs font-serif font-bold uppercase tracking-wider text-[#786E65]">
+                <div className="text-xs font-bold uppercase tracking-wide text-[#786E65]">
                   {status}
                 </div>
-                <div className="text-3xl font-serif font-bold text-[#8C5E3C]">
+                <div className="text-3xl font-bold text-[#8C5E3C]">
                   {list.counts[status]}
                 </div>
               </div>
@@ -92,15 +92,15 @@ export const NewsletterPanel: React.FC<{ theme?: Theme }> = ({
 
           <button
             onClick={handleExport}
-            className="px-4 py-2 rounded-full bg-[#8C5E3C] hover:bg-[#724A2D] text-[#FAF8F3] text-xs font-serif uppercase tracking-wider font-bold flex items-center space-x-1.5"
+            className="px-4 py-2 rounded-button bg-[#8C5E3C] hover:bg-[#724A2D] text-[#FAF8F3] text-sm font-bold flex items-center space-x-1.5"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export newsletter CSV</span>
           </button>
 
-          <div className={`border rounded-xl overflow-x-auto ${card}`}>
+          <div className={`border overflow-x-auto ${card}`}>
             <table className="w-full text-left text-xs">
-              <thead className="font-serif uppercase text-[#8C5E3C]">
+              <thead className="uppercase text-[#8C5E3C]">
                 <tr>
                   <th className="p-4">Email</th>
                   <th className="p-4">Status</th>
@@ -122,7 +122,7 @@ export const NewsletterPanel: React.FC<{ theme?: Theme }> = ({
                 )}
                 {list.data.map((subscriber) => (
                   <tr key={subscriber.id}>
-                    <td className="p-4 font-mono">{subscriber.email}</td>
+                    <td className="p-4">{subscriber.email}</td>
                     <td className="p-4">{subscriber.status}</td>
                     <td className="p-4">{subscriber.source || "-"}</td>
                     <td className="p-4">
