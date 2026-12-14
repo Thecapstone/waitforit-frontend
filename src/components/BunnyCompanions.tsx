@@ -113,7 +113,7 @@ const Bubble: React.FC<{
     animate={{ opacity: 1, y: 0, scale: 1 }}
     exit={{ opacity: 0, y: 4, scale: 0.95 }}
     transition={{ duration: 0.15 }}
-    className={`absolute bottom-full mb-2 w-max max-w-[220px] rounded-2xl border px-3 py-2 text-xs font-serif shadow-soft ${
+    className={`absolute bottom-full mb-2 w-max max-w-[220px] border px-3 py-2 text-xs shadow-soft ${
       align === "right" ? "right-0" : "left-0"
     } ${
       isLight
@@ -128,7 +128,7 @@ const Bubble: React.FC<{
         event.stopPropagation();
         onHide();
       }}
-      className="mt-1 text-[10px] uppercase tracking-wider text-[#786E65] hover:text-[#8C5E3C] underline-offset-2 hover:underline"
+      className="mt-1 text-[10px] text-[#786E65] hover:text-[#8C5E3C] underline-offset-2 hover:underline"
     >
       hide bunny
     </button>
@@ -236,7 +236,7 @@ const Hopper: React.FC<{
       <button
         type="button"
         aria-label="Bunny: say something"
-        className="block cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-[#6B7A3D]"
+        className="block cursor-pointer rounded-button focus-visible:outline-2 focus-visible:outline-[#6B7A3D]"
         {...handlers}
       >
         <motion.div
