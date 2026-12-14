@@ -106,11 +106,11 @@ export const FeaturesPage: React.FC<FeaturesPageProps> = ({
       }`}
     >
       {/* Hero */}
-      <div className="text-center space-y-4 max-w-3xl mx-auto">
-        <span className="text-xs font-serif font-bold uppercase tracking-widest text-[#8C5E3C]">
+      <div className="text-center space-y-4 max-w-4xl mx-auto">
+        <span className="text-xs font-bold uppercase tracking-wide text-[#8C5E3C]">
           Platform Capabilities
         </span>
-        <h1 className="text-4xl sm:text-5xl font-serif font-extrabold text-[#8C5E3C] tracking-tight">
+        <h1 className="text-4xl sm:text-5xl font-bold text-[#8C5E3C] tracking-tight">
           Your engineering process, captured as you work.
         </h1>
         <p className="text-base text-[#786E65]">
@@ -128,7 +128,7 @@ export const FeaturesPage: React.FC<FeaturesPageProps> = ({
           return (
             <div
               key={feat.num}
-              className={`border rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-soft transition-all ${
+              className={`border p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-soft transition-all ${
                 isLight
                   ? "bg-[#F2ECE1]/70 border-[#DCD5C9]"
                   : "bg-[#1A1D1A]/70 border-[#2C3325]"
@@ -137,7 +137,7 @@ export const FeaturesPage: React.FC<FeaturesPageProps> = ({
               <div className="lg:col-span-7 space-y-4">
                 <div className="flex items-center space-x-3">
                   <div
-                    className="w-10 h-10 rounded-xl flex items-center justify-center border"
+                    className="w-10 h-10 flex items-center justify-center border"
                     style={{
                       backgroundColor: `${feat.color}15`,
                       borderColor: `${feat.color}40`,
@@ -147,16 +147,16 @@ export const FeaturesPage: React.FC<FeaturesPageProps> = ({
                     <Icon className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-xs font-serif font-bold text-[#8C5E3C] uppercase tracking-wider">
+                    <span className="text-xs font-bold text-[#8C5E3C] uppercase tracking-wide">
                       Feature {feat.num}
                     </span>
-                    <h2 className="text-xl font-serif font-bold text-[#2C2825] dark:text-[#8C5E3C]">
+                    <h2 className="text-xl font-bold text-[#2C2825] dark:text-[#8C5E3C]">
                       {feat.title}
                     </h2>
                   </div>
                 </div>
 
-                <p className="text-sm font-serif font-semibold text-[#6B7A3D]">
+                <p className="text-sm font-semibold text-[#6B7A3D]">
                   {feat.subtitle}
                 </p>
                 <p
@@ -167,13 +167,13 @@ export const FeaturesPage: React.FC<FeaturesPageProps> = ({
               </div>
 
               <div
-                className={`shadow-soft lg:col-span-5 p-5 rounded-2xl border font-mono text-xs space-y-2 ${
+                className={`shadow-soft lg:col-span-5 p-5 border text-xs space-y-2 ${
                   isLight
                     ? "bg-[#212521] text-[#E0E5DF] border-[#323832]"
                     : "bg-[#0B0C0B] text-[#E0E5DF] border-[#2C3325]"
                 }`}
               >
-                <span className="text-[10px] text-[#C49A6C] uppercase tracking-wider font-bold">
+                <span className="text-[10px] text-[#C49A6C] uppercase tracking-wide font-bold">
                   Workflow Example:
                 </span>
                 <pre className="whitespace-pre-wrap text-[#A8C898] font-mono text-[11px] leading-relaxed">
@@ -187,13 +187,13 @@ export const FeaturesPage: React.FC<FeaturesPageProps> = ({
 
       {/* Closing CTA */}
       <div
-        className={`shadow-soft border rounded-3xl p-8 text-center space-y-6 ${
+        className={`shadow-soft border p-8 text-center space-y-6 ${
           isLight
             ? "bg-[#F2ECE1] border-[#DCD5C9]"
             : "bg-[#111315] border-[#2C3325]"
         }`}
       >
-        <h3 className="text-2xl font-serif font-bold text-[#8C5E3C]">
+        <h3 className="text-2xl font-bold text-[#8C5E3C]">
           Every decision deserves to be remembered.
         </h3>
         {signUpCta}
