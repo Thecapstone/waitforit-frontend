@@ -93,11 +93,11 @@ export const DevelopersPage: React.FC<DevelopersPageProps> = ({ setCurrentPage, 
       isLight ? 'text-[#2C2825]' : 'text-[#F5F2EA]'
     }`}>
       {/* Hero */}
-      <div className="text-center space-y-4 max-w-3xl mx-auto">
-        <span className="text-xs font-serif font-bold uppercase tracking-widest text-[#8C5E3C]">
+      <div className="text-center space-y-4 max-w-4xl mx-auto">
+        <span className="text-xs font-bold uppercase tracking-wide text-[#8C5E3C]">
           Built For Engineers
         </span>
-        <h1 className="text-4xl sm:text-5xl font-serif font-extrabold text-[#8C5E3C] tracking-tight">
+        <h1 className="text-4xl sm:text-5xl font-bold text-[#8C5E3C] tracking-tight">
           Built for engineers who want their work understood.
         </h1>
         <p className="text-base text-[#786E65]">
@@ -114,7 +114,7 @@ export const DevelopersPage: React.FC<DevelopersPageProps> = ({ setCurrentPage, 
             <button
               key={r.id}
               onClick={() => setActiveRole(r.id)}
-              className={`px-4 py-2.5 rounded-full text-xs font-serif uppercase tracking-wider font-semibold border flex items-center space-x-2 transition-all ${
+              className={`px-4 py-2.5 rounded-button text-sm font-semibold border flex items-center space-x-2 transition-all ${
                 isActive
                   ? 'bg-[#6B7A3D] text-[#FAF8F3] border-[#576431] shadow-sm'
                   : isLight
@@ -130,22 +130,22 @@ export const DevelopersPage: React.FC<DevelopersPageProps> = ({ setCurrentPage, 
       </div>
 
       {/* Role Detail View */}
-      <div className={`border rounded-3xl p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-soft ${
+      <div className={`border p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-soft ${
         isLight ? 'bg-[#F2ECE1]/70 border-[#DCD5C9]' : 'bg-[#1A1D1A]/70 border-[#2C3325]'
       }`}>
         <div className="lg:col-span-7 space-y-5">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-xl bg-[#8C5E3C]/10 border border-[#8C5E3C]/30 text-[#8C5E3C] text-xs font-serif font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 bg-[#8C5E3C]/10 border border-[#8C5E3C]/30 text-[#8C5E3C] text-xs font-bold uppercase tracking-wide">
             <Icon className="w-3.5 h-3.5" />
             <span>{current.badge}</span>
           </div>
 
-          <h2 className="text-2xl font-serif font-bold text-[#8C5E3C]">{current.title}</h2>
-          <p className="text-sm text-[#8C5E3C] font-serif font-semibold italic border-l-2 border-[#6B7A3D] pl-3 py-0.5">
+          <h2 className="text-2xl font-bold text-[#8C5E3C]">{current.title}</h2>
+          <p className="text-sm text-[#8C5E3C] font-semibold border-l-2 border-[#6B7A3D] pl-3 py-0.5">
             "{current.tagline}"
           </p>
 
           <div className="space-y-2 pt-2">
-            <span className="text-xs uppercase tracking-wider text-[#8C5E3C] font-serif font-bold">
+            <span className="text-xs uppercase tracking-wide text-[#8C5E3C] font-bold">
               What gets preserved:
             </span>
             <ul className="space-y-2 text-xs text-[#786E65]">
@@ -159,25 +159,25 @@ export const DevelopersPage: React.FC<DevelopersPageProps> = ({ setCurrentPage, 
           </div>
         </div>
 
-        <div className={`shadow-soft lg:col-span-5 p-6 rounded-2xl border space-y-3 font-mono text-xs ${
+        <div className={`shadow-soft lg:col-span-5 p-6 border space-y-3 text-xs ${
           isLight ? 'bg-[#212521] text-[#E0E5DF] border-[#323832]' : 'bg-[#0B0C0B] text-[#E0E5DF] border-[#2C3325]'
         }`}>
           <span className="text-xs text-[#A8C898] font-bold uppercase">Terminal Snapshot:</span>
-          <pre className="shadow-soft whitespace-pre-wrap text-[#FAF8F3] bg-[#141714] p-4 rounded-xl border border-white/10 leading-relaxed font-mono">
+          <pre className="shadow-soft whitespace-pre-wrap text-[#FAF8F3] bg-[#141714] p-4 border border-white/10 leading-relaxed font-mono">
             {current.terminalSnippet}
           </pre>
-          <div className="text-[11px] text-[#C49A6C] font-mono flex items-center space-x-1.5">
-            <span className="w-2 h-2 rounded-full bg-[#A8C898]"></span>
+          <div className="text-[11px] text-[#C49A6C] flex items-center space-x-1.5">
+            <span className="w-2 h-2 bg-[#A8C898]"></span>
             <span>Captured live from terminal CLI</span>
           </div>
         </div>
       </div>
 
       {/* Final CTA */}
-      <div className={`shadow-soft border rounded-3xl p-8 text-center space-y-6 ${
+      <div className={`shadow-soft border p-8 text-center space-y-6 ${
         isLight ? 'bg-[#F2ECE1] border-[#DCD5C9]' : 'bg-[#111315] border-[#2C3325]'
       }`}>
-        <h3 className="text-2xl font-serif font-bold text-[#8C5E3C]">Sign up for your engineering team.</h3>
+        <h3 className="text-2xl font-bold text-[#8C5E3C]">Sign up for your engineering team.</h3>
         {signUpCta}
       </div>
     </div>
