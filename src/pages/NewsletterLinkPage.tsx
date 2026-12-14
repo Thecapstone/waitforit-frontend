@@ -67,7 +67,7 @@ export const NewsletterLinkPage: React.FC<NewsletterLinkPageProps> = ({
       }`}
     >
       <div
-        className={`border rounded-3xl p-8 space-y-6 shadow-soft ${
+        className={`border p-8 space-y-6 shadow-soft ${
           isLight
             ? "bg-[#F2ECE1]/80 border-[#DCD5C9]"
             : "bg-[#1A1D1A]/80 border-[#2C3325]"
@@ -75,7 +75,7 @@ export const NewsletterLinkPage: React.FC<NewsletterLinkPageProps> = ({
       >
         <div className="space-y-3 text-center">
           <Mail className="w-8 h-8 mx-auto text-[#8C5E3C]" />
-          <h1 className="text-2xl font-serif font-extrabold text-[#8C5E3C]">
+          <h1 className="text-2xl font-bold text-[#8C5E3C]">
             {copy.title}
           </h1>
           {!message && token && (
@@ -86,7 +86,7 @@ export const NewsletterLinkPage: React.FC<NewsletterLinkPageProps> = ({
         {message && (
           <div
             role="status"
-            className="p-3.5 rounded-xl bg-[#6B7A3D]/15 border border-[#6B7A3D]/30 text-[#6B7A3D] text-xs flex items-center space-x-2"
+            className="p-3.5 bg-[#6B7A3D]/15 border border-[#6B7A3D]/30 text-[#6B7A3D] text-xs flex items-center space-x-2"
           >
             <Check className="w-4 h-4" />
             <span>{message}</span>
@@ -96,7 +96,7 @@ export const NewsletterLinkPage: React.FC<NewsletterLinkPageProps> = ({
         {error && (
           <div
             role="alert"
-            className="p-3.5 rounded-xl bg-red-600/10 border border-red-600/30 text-red-600 text-xs flex items-center space-x-2"
+            className="p-3.5 bg-red-600/10 border border-red-600/30 text-red-600 text-xs flex items-center space-x-2"
           >
             <AlertCircle className="w-4 h-4" />
             <span>{error}</span>
@@ -108,7 +108,7 @@ export const NewsletterLinkPage: React.FC<NewsletterLinkPageProps> = ({
           onClick={
             message || !token ? () => setCurrentPage("home") : handleSubmit
           }
-          className="w-full py-3 rounded-full bg-[#6B7A3D] text-[#FAF8F3] text-xs font-serif uppercase tracking-widest font-bold border border-[#576431] disabled:opacity-60"
+          className="w-full py-3 rounded-button bg-[#6B7A3D] text-[#FAF8F3] text-sm font-bold border border-[#576431] disabled:opacity-60"
         >
           {message || !token ? "Back to home" : copy.button}
         </button>
