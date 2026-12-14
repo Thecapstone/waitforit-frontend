@@ -30,7 +30,7 @@ const TerminalBlock: React.FC<{ lines: Line[]; isLight: boolean }> = ({
   isLight,
 }) => (
   <div
-    className={`shadow-soft p-4 rounded-xl border font-mono text-xs space-y-1 overflow-x-auto ${
+    className={`shadow-soft p-4 border font-mono text-xs space-y-1 overflow-x-auto ${
       isLight
         ? "bg-[#212521] text-[#A8C898] border-[#323832]"
         : "bg-[#0B0C0B] text-[#A8C898] border-[#2C3325]"
@@ -49,7 +49,7 @@ const TerminalBlock: React.FC<{ lines: Line[]; isLight: boolean }> = ({
 export const HowItWorksPage: React.FC<HowItWorksProps> = ({ signUpCta, theme = "light" }) => {
   const isLight = theme === "light";
   const body = isLight ? "text-[#4A423A]" : "text-[#A0A8B0]";
-  const card = `border rounded-3xl p-6 sm:p-8 space-y-4 shadow-soft transition-all ${
+  const card = `border p-6 sm:p-8 space-y-4 shadow-soft transition-all ${
     isLight ? "bg-[#F2ECE1]/70 border-[#DCD5C9]" : "bg-[#1A1D1A]/70 border-[#2C3325]"
   }`;
   const divider = isLight ? "border-[#DCD5C9]" : "border-[#2C3325]";
@@ -292,14 +292,14 @@ export const HowItWorksPage: React.FC<HowItWorksProps> = ({ signUpCta, theme = "
     >
       {/* Hero */}
       <div className="text-center space-y-4">
-        <div className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-[#6B7A3D]/10 border border-[#6B7A3D]/30 text-[#6B7A3D] text-xs font-serif uppercase tracking-widest font-bold">
+        <div className="inline-flex items-center space-x-2 px-3 py-1.5 bg-[#6B7A3D]/10 border border-[#6B7A3D]/30 text-[#6B7A3D] text-xs uppercase tracking-wide font-bold">
           <Sparkles className="w-3.5 h-3.5" />
           <span>Workflow Architecture</span>
         </div>
-        <h1 className="text-4xl sm:text-5xl font-serif font-extrabold text-[#8C5E3C] tracking-tight">
+        <h1 className="text-4xl sm:text-5xl font-bold text-[#8C5E3C] tracking-tight">
           Capture the why as easily as you commit the what.
         </h1>
-        <p className="text-base text-[#786E65] max-w-xl mx-auto">
+        <p className="text-base text-[#786E65] max-w-3xl mx-auto">
           Type it or say it in your terminal, or log from the website. WaitForIt fits inside the workflow you already have.
         </p>
         <div className="max-w-sm mx-auto text-left">
@@ -321,7 +321,7 @@ export const HowItWorksPage: React.FC<HowItWorksProps> = ({ signUpCta, theme = "
               >
                 <div className="flex items-center space-x-4">
                   <div
-                    className="w-12 h-12 rounded-xl flex items-center justify-center border flex-shrink-0"
+                    className="w-12 h-12 flex items-center justify-center border flex-shrink-0"
                     style={{
                       backgroundColor: `${item.color}15`,
                       borderColor: `${item.color}40`,
@@ -331,15 +331,15 @@ export const HowItWorksPage: React.FC<HowItWorksProps> = ({ signUpCta, theme = "
                     <Icon className="w-6 h-6" />
                   </div>
                   <div>
-                    <span className="text-xs font-serif font-bold text-[#8C5E3C] uppercase tracking-wider">
+                    <span className="text-xs font-bold text-[#8C5E3C] uppercase tracking-wide">
                       Step {item.step}
                     </span>
-                    <h2 className="text-xl font-serif font-bold text-[#2C2825] dark:text-[#8C5E3C]">
+                    <h2 className="text-xl font-bold text-[#2C2825] dark:text-[#8C5E3C]">
                       {item.title}
                     </h2>
                   </div>
                 </div>
-                <span className="text-xs text-[#6B7A3D] font-serif font-semibold bg-[#6B7A3D]/10 px-3 py-1 rounded-full border border-[#6B7A3D]/30">
+                <span className="text-xs text-[#6B7A3D] font-semibold bg-[#6B7A3D]/10 px-3 py-1 border border-[#6B7A3D]/30">
                   {item.subtitle}
                 </span>
               </div>
@@ -355,10 +355,10 @@ export const HowItWorksPage: React.FC<HowItWorksProps> = ({ signUpCta, theme = "
       {/* How articles are displayed */}
       <section className="space-y-6">
         <div className="space-y-2 text-center">
-          <h2 className="text-3xl font-serif font-extrabold text-[#8C5E3C]">
+          <h2 className="text-3xl font-bold text-[#8C5E3C]">
             How articles are displayed
           </h2>
-          <p className="text-sm text-[#786E65] max-w-xl mx-auto">
+          <p className="text-sm text-[#786E65] max-w-3xl mx-auto">
             Generated articles live on the website, next to the logs they came from.
           </p>
         </div>
@@ -367,7 +367,7 @@ export const HowItWorksPage: React.FC<HowItWorksProps> = ({ signUpCta, theme = "
             <div key={title} className={`${card} !space-y-2 !p-6`}>
               <div className="flex items-center gap-2 text-[#6B7A3D]">
                 <Icon className="w-5 h-5" />
-                <h3 className="font-serif font-bold text-[#8C5E3C]">{title}</h3>
+                <h3 className="font-bold text-[#8C5E3C]">{title}</h3>
               </div>
               <p className={`text-sm leading-relaxed ${body}`}>{desc}</p>
             </div>
@@ -378,10 +378,10 @@ export const HowItWorksPage: React.FC<HowItWorksProps> = ({ signUpCta, theme = "
       {/* Terminal vs website */}
       <section className="space-y-6">
         <div className="space-y-2 text-center">
-          <h2 className="text-3xl font-serif font-extrabold text-[#8C5E3C]">
+          <h2 className="text-3xl font-bold text-[#8C5E3C]">
             Terminal or website?
           </h2>
-          <p className="text-sm text-[#786E65] max-w-xl mx-auto">
+          <p className="text-sm text-[#786E65] max-w-3xl mx-auto">
             Capture in the terminal. Shape the writing on the website, where you
             can guide each article's style, and add a sample article to match.
           </p>
@@ -389,7 +389,7 @@ export const HowItWorksPage: React.FC<HowItWorksProps> = ({ signUpCta, theme = "
         <div className="grid gap-4 sm:grid-cols-2">
           {compare.map(({ label, items }) => (
             <div key={label} className={`${card} !p-6`}>
-              <h3 className="font-serif font-bold text-[#8C5E3C]">{label}</h3>
+              <h3 className="font-bold text-[#8C5E3C]">{label}</h3>
               <ul className={`text-sm leading-relaxed list-disc pl-5 space-y-1 ${body}`}>
                 {items.map((text) => (
                   <li key={text}>{text}</li>
@@ -405,11 +405,11 @@ export const HowItWorksPage: React.FC<HowItWorksProps> = ({ signUpCta, theme = "
 
       {/* Closing CTA */}
       <div
-        className={`shadow-soft border rounded-3xl p-8 text-center space-y-6 ${
+        className={`shadow-soft border p-8 text-center space-y-6 ${
           isLight ? "bg-[#F2ECE1] border-[#DCD5C9]" : "bg-[#111315] border-[#2C3325]"
         }`}
       >
-        <h3 className="text-2xl font-serif font-bold text-[#8C5E3C]">
+        <h3 className="text-2xl font-bold text-[#8C5E3C]">
           Ready to make your engineering process visible?
         </h3>
         <p className="text-xs text-[#786E65]">
