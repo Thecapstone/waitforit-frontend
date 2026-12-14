@@ -104,13 +104,13 @@ export const RoadmapPage: React.FC<RoadmapPageProps> = ({
       }`}
     >
       {/* Hero */}
-      <div className="text-center space-y-4 max-w-2xl mx-auto">
-        <div className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-[#8C5E3C]/10 border border-[#8C5E3C]/30 text-[#8C5E3C] text-xs font-serif uppercase tracking-widest font-bold">
+      <div className="text-center space-y-4 max-w-4xl mx-auto">
+        <div className="inline-flex items-center space-x-2 px-3 py-1.5 bg-[#8C5E3C]/10 border border-[#8C5E3C]/30 text-[#8C5E3C] text-xs uppercase tracking-wide font-bold">
           <Rocket className="w-3.5 h-3.5" />
           <span>Public Development Roadmap</span>
         </div>
 
-        <h1 className="text-4xl sm:text-5xl font-serif font-extrabold text-[#8C5E3C] tracking-tight">
+        <h1 className="text-4xl sm:text-5xl font-bold text-[#8C5E3C] tracking-tight">
           Building WaitForIt in public.
         </h1>
 
@@ -126,7 +126,7 @@ export const RoadmapPage: React.FC<RoadmapPageProps> = ({
         {phases.map((p) => (
           <div
             key={p.phase}
-            className={`border rounded-3xl p-6 sm:p-8 space-y-4 shadow-soft transition-all ${
+            className={`border p-6 sm:p-8 space-y-4 shadow-soft transition-all ${
               isLight
                 ? "bg-[#F2ECE1]/70 border-[#DCD5C9]"
                 : "bg-[#1A1D1A]/70 border-[#2C3325]"
@@ -138,16 +138,16 @@ export const RoadmapPage: React.FC<RoadmapPageProps> = ({
               }`}
             >
               <div className="flex items-center space-x-3">
-                <span className="text-xs font-serif font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#8C5E3C]/10 text-[#8C5E3C] border border-[#8C5E3C]/30">
+                <span className="text-xs font-bold uppercase tracking-wide px-3 py-1 bg-[#8C5E3C]/10 text-[#8C5E3C] border border-[#8C5E3C]/30">
                   {p.phase}
                 </span>
-                <h2 className="text-xl font-serif font-bold text-[#2C2825] dark:text-[#8C5E3C]">
+                <h2 className="text-xl font-bold text-[#2C2825] dark:text-[#8C5E3C]">
                   {p.title}
                 </h2>
               </div>
 
               <span
-                className="text-xs font-serif font-bold uppercase tracking-wider px-3 py-1 rounded-full flex items-center space-x-1.5"
+                className="text-xs font-bold uppercase tracking-wide px-3 py-1 flex items-center space-x-1.5"
                 style={{
                   backgroundColor: `${p.statusColor}15`,
                   color: p.statusColor,
@@ -155,7 +155,7 @@ export const RoadmapPage: React.FC<RoadmapPageProps> = ({
                 }}
               >
                 <span
-                  className="w-2 h-2 rounded-full animate-pulse"
+                  className="w-2 h-2 animate-pulse"
                   style={{ backgroundColor: p.statusColor }}
                 ></span>
                 <span>{p.status}</span>
@@ -172,7 +172,7 @@ export const RoadmapPage: React.FC<RoadmapPageProps> = ({
               {p.items.map((item) => (
                 <div
                   key={item}
-                  className={`shadow-soft p-3 rounded-xl border text-xs font-mono flex items-center space-x-2 ${
+                  className={`shadow-soft p-3 border text-xs flex items-center space-x-2 ${
                     isLight
                       ? "bg-white border-[#DCD5C9] text-[#2C2825]"
                       : "bg-[#131513] border-[#2C3325] text-[#F5F2EA]"
@@ -189,13 +189,13 @@ export const RoadmapPage: React.FC<RoadmapPageProps> = ({
 
       {/* Final CTA */}
       <div
-        className={`shadow-soft border rounded-3xl p-8 text-center space-y-6 ${
+        className={`shadow-soft border p-8 text-center space-y-6 ${
           isLight
             ? "bg-[#F2ECE1] border-[#DCD5C9]"
             : "bg-[#111315] border-[#2C3325]"
         }`}
       >
-        <h3 className="text-2xl font-serif font-bold text-[#8C5E3C]">
+        <h3 className="text-2xl font-bold text-[#8C5E3C]">
           Follow our journey as we build in public.
         </h3>
         {signUpCta}
