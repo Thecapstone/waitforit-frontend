@@ -199,6 +199,7 @@ export default function App({ url }: AppProps = {}) {
           <HomePage
             setCurrentPage={setCurrentPage}
             signUpCta={signUpCta("home_final_cta")}
+            heroCta={signUpCta("home_hero")}
             onSeeHowItWorks={() => handleCta("home_hero", "how-it-works")}
             onOpenArticle={handleOpenArticle}
             theme={theme}
