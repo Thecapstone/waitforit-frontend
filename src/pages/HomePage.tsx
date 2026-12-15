@@ -1,5 +1,6 @@
 import React from "react";
 import { FaqList } from "../components/FaqList";
+import { WorkflowDemo } from "../components/WorkflowDemo";
 import { AuthUser, BlogPost, PageView, Theme } from "../types";
 import { usePublicArticles } from "../lib/articles";
 import {
@@ -16,6 +17,8 @@ import {
 interface HomePageProps {
   setCurrentPage: (page: PageView) => void;
   signUpCta: React.ReactNode;
+  /** Sign-up button shown in the hero. */
+  heroCta?: React.ReactNode;
   onSeeHowItWorks: () => void;
   onOpenArticle: (art?: BlogPost) => void;
   theme?: Theme;
@@ -25,6 +28,7 @@ interface HomePageProps {
 export const HomePage: React.FC<HomePageProps> = ({
   setCurrentPage,
   signUpCta,
+  heroCta = null,
   onSeeHowItWorks,
   onOpenArticle,
   theme = "light",
@@ -41,38 +45,30 @@ export const HomePage: React.FC<HomePageProps> = ({
       }`}
     >
       {/* 1. HERO SECTION */}
-      <section className="pt-32 pb-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="space-y-6">
+      <section
+        className={`dot-grid pt-32 pb-16 border-b ${
+          isLight ? "border-[#DCD5C9]" : "border-[#2C3325]"
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+          <div className="max-w-3xl mx-auto text-center space-y-6">
             <p className="text-sm font-semibold text-[#8C5E3C]">
               The Developer Visibility Platform
             </p>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#8C5E3C] leading-[1.12]">
-              When you revisit an engineering decision,{" "}
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#8C5E3C] leading-[1.1]">
+              Log the decision.
               <span
-                className={`font-normal block pt-2 ${
-                  isLight ? "text-[#4A423A]" : "text-[#C5CCC0]"
+                className={`block pt-1 ${
+                  isLight ? "text-[#2C2825]" : "text-[#F5F2EA]"
                 }`}
               >
-                will you remember why you made it?
+                Remember the why.
               </span>
             </h1>
-          </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-16">
             <p
               className={`text-base sm:text-lg leading-relaxed ${isLight ? "text-[#605549]" : "text-[#A0A8B0]"}`}
-            >
-              Every system is a collection of trade-offs: the database you
-              chose, the abstraction you introduced, the alternative you
-              rejected. That reasoning lives in conversations, debugging
-              sessions, and your head, and it fades long before anyone writes
-              it down.
-            </p>
-
-            <p
-              className={`text-base sm:text-lg leading-relaxed ${isLight ? "text-[#2C2825]" : "text-[#F5F2EA]"}`}
             >
               WaitForIt is a tool for logging engineering decisions,
               trade-offs and reasoning from your terminal, the web, or by
@@ -80,31 +76,23 @@ export const HomePage: React.FC<HomePageProps> = ({
               journal: a lasting record of why your software was built the way
               it was.
             </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+              {heroCta}
+              <button
+                onClick={onSeeHowItWorks}
+                className={`px-6 py-3 rounded-button text-sm font-semibold border transition-colors ${
+                  isLight
+                    ? "border-[#DCD5C9] bg-white text-[#2C2825] hover:border-[#8C5E3C]"
+                    : "border-[#2C3325] bg-[#1A1D1A] text-[#F5F2EA] hover:border-[#8C5E3C]"
+                }`}
+              >
+                See how it works
+              </button>
+            </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-8">
-            <button
-              onClick={onSeeHowItWorks}
-              className="shadow-glow px-6 py-3 rounded-button text-sm font-semibold border border-[#576431] bg-[#6B7A3D] text-[#FAF8F3] hover:bg-[#576431] transition-colors text-center"
-            >
-              See How It Works
-            </button>
-
-            <ul
-              className={`flex flex-wrap items-center gap-x-6 gap-y-2 text-sm ${
-                isLight ? "text-[#786E65]" : "text-[#A0A8B0]"
-              }`}
-            >
-              {["Log like you commit", "Type it or say it", "No docs backlog"].map(
-                (point) => (
-                  <li key={point} className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#6B7A3D]" />
-                    <span>{point}</span>
-                  </li>
-                ),
-              )}
-            </ul>
-          </div>
+          <WorkflowDemo theme={isLight ? "light" : "dark"} />
         </div>
       </section>
 
